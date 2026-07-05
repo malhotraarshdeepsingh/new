@@ -1,0 +1,15 @@
+Identify the primary language(s) present in this document.
+
+Possible values
+
+english
+hindi
+bilingual
+other
+
+Return ONLY JSON.
+
+{
+    "language":"",
+    "confidence":0.0
+}

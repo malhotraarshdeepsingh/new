@@ -1,0 +1,21 @@
+Analyze whether this document appears visually tampered.
+
+Check
+
+editing
+
+missing regions
+
+suspicious alterations
+
+overlays
+
+fake appearance
+
+Return ONLY JSON.
+
+{
+    "tampered":false,
+    "confidence":0.0,
+    "reason":""
+}

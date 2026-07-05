@@ -1,0 +1,24 @@
+Analyze the image quality.
+
+Check
+
+blur
+
+glare
+
+cropping
+
+rotation
+
+document completeness
+
+Return ONLY JSON.
+
+{
+    "blur":false,
+    "glare":false,
+    "cropped":false,
+    "rotated":false,
+    "complete_document":true,
+    "confidence":0.0
+}
