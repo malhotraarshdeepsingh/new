@@ -66,7 +66,7 @@ for _, row in labels.iterrows():
 
         "augmentation": row["augmentation"],
 
-        "expected_pass": bool(row["expected_pass"]),
+        "expected_pass": not (bool(row["blur"]) or bool(row["glare"]) or bool(row["tilt"]) or bool(row["brightness_low"]) or bool(row["brightness_high"]) or bool(row["contrast_low"]) or bool(row["resolution_bad"])),
 
         "expected_quality": row["expected_quality"],
 

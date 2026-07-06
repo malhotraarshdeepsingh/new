@@ -1,0 +1,65 @@
+======================================================================
+QUALITY ANALYZER EVALUATION COMPLETE
+======================================================================
+Images Evaluated      : 10945
+Pass Accuracy         : 53.07%
+Blur Accuracy         : 63.51%
+Glare Accuracy        : 23.54%
+Average Latency       : 17.43 ms
+Results CSV           : /Users/arshdeepsinghmalhotra/Documents/new/evaluation/quality/results.csv
+======================================================================
+
+
+======================================================================
+PER DOCUMENT PERFORMANCE
+======================================================================
+
+aadhaar
+Images              : 5819
+Pass Accuracy       : 43.12%
+Blur Accuracy       : 62.86%
+Glare Accuracy      : 17.13%
+Brightness Accuracy : 90.65%
+Contrast Accuracy   : 5.10%
+Resolution Accuracy : 100.00%
+
+dl
+Images              : 77
+Pass Accuracy       : 40.26%
+Blur Accuracy       : 77.92%
+Glare Accuracy      : 19.48%
+Brightness Accuracy : 89.61%
+Contrast Accuracy   : 6.49%
+Resolution Accuracy : 100.00%
+
+pan
+Images              : 2948
+Pass Accuracy       : 71.47%
+Blur Accuracy       : 58.38%
+Glare Accuracy      : 44.37%
+Brightness Accuracy : 90.13%
+Contrast Accuracy   : 15.64%
+Resolution Accuracy : 44.54%
+
+passport
+Images              : 121
+Pass Accuracy       : 57.02%
+Blur Accuracy       : 81.82%
+Glare Accuracy      : 15.70%
+Brightness Accuracy : 89.26%
+Contrast Accuracy   : 15.70%
+Resolution Accuracy : 100.00%
+
+voterid
+Images              : 1980
+Pass Accuracy       : 55.15%
+Blur Accuracy       : 71.36%
+Glare Accuracy      : 11.97%
+Brightness Accuracy : 90.71%
+Contrast Accuracy   : 18.59%
+Resolution Accuracy : 100.00%
+
+
+======================================================================
+QUALITY EVALUATION FINISHED
+======================================================================
