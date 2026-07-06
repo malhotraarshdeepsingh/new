@@ -1,22 +1,159 @@
-def calculate(
+class ConfidenceCalculator:
 
-    quality,
+    def __init__(
 
-    classifier,
+        self,
 
-    extraction,
+        quality_weight=0.25,
 
-    matching,
+        classifier_weight=0.25,
 
-):
+        extraction_weight=0.25,
 
-    return round(
+        matching_weight=0.25,
 
-        0.25 * quality
-        + 0.25 * classifier
-        + 0.25 * extraction
-        + 0.25 * matching,
+    ):
 
-        2,
+        self.quality_weight = quality_weight
 
-    )
+        self.classifier_weight = classifier_weight
+
+        self.extraction_weight = extraction_weight
+
+        self.matching_weight = matching_weight
+
+    def calculate(
+
+        self,
+
+        documents,
+
+        cross_matches,
+
+    ):
+
+        quality = []
+
+        classifier = []
+
+        extraction = []
+
+        matching = []
+
+        for document in documents:
+
+            quality.append(
+
+                document.get(
+
+                    "quality",
+
+                    {}
+
+                ).get(
+
+                    "score",
+
+                    1,
+
+                )
+
+            )
+
+            classifier.append(
+
+                document.get(
+
+                    "classification",
+
+                    {}
+
+                ).get(
+
+                    "confidence",
+
+                    1,
+
+                )
+
+            )
+
+            fields = document.get(
+
+                "fields",
+
+                {},
+
+            )
+
+            total = len(fields)
+
+            present = len(
+
+                [
+
+                    v
+
+                    for v in fields.values()
+
+                    if v not in [
+
+                        None,
+
+                        "",
+
+                    ]
+
+                ]
+
+            )
+
+            extraction.append(
+
+                present / max(total, 1)
+
+            )
+
+        for match in cross_matches:
+
+            matching.append(
+
+                match.score / 100
+
+            )
+
+        q = sum(quality) / len(quality)
+
+        c = sum(classifier) / len(classifier)
+
+        e = sum(extraction) / len(extraction)
+
+        m = (
+
+            sum(matching) / len(matching)
+
+            if matching
+
+            else 1
+
+        )
+
+        score = (
+
+            q * self.quality_weight
+
+            + c * self.classifier_weight
+
+            + e * self.extraction_weight
+
+            + m * self.matching_weight
+
+        )
+
+        return round(
+
+            score * 100,
+
+            2,
+
+        )

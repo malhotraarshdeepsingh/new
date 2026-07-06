@@ -1,2 +1,8 @@
 .venv
 .env
+datasets
+evaluation/classifier/misclassified
+evaluation/decision_engine/test_cases
+evaluation/hf_extractor/predictions
+evaluation/ocr/outputs
+evaluation/quality/dataset

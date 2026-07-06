@@ -1,5 +1,4 @@
 import re
-from datetime import datetime
 
 from .base_validator import BaseValidator
 
@@ -15,33 +14,6 @@ MICR_PATTERN = re.compile(
 
 class CancelledChequeValidator(BaseValidator):
 
-    def _valid_date(self, value):
-
-        if value is None:
-            return False
-
-        formats = [
-
-            "%d/%m/%Y",
-            "%d-%m-%Y",
-            "%d.%m.%Y",
-            "%Y-%m-%d",
-
-        ]
-
-        for fmt in formats:
-
-            try:
-
-                datetime.strptime(value, fmt)
-                return True
-
-            except ValueError:
-
-                pass
-
-        return False
-
     def validate(self, data):
 
         data = self.clone(data)
@@ -53,7 +25,7 @@ class CancelledChequeValidator(BaseValidator):
             "branch_name",
             "account_number",
             "cheque_number",
-            "statement_period",
+            "account_type",
 
         ]:
 
@@ -87,34 +59,5 @@ class CancelledChequeValidator(BaseValidator):
             ):
 
                 data["micr"] = None
-
-        if not self._valid_date(
-            data.get("statement_date")
-        ):
-
-            data["statement_date"] = None
-
-        for field in [
-
-            "opening_balance",
-            "closing_balance",
-
-        ]:
-
-            value = data.get(field)
-
-            if value:
-
-                data[field] = (
-
-                    value
-
-                    .replace("₹", "")
-
-                    .replace(",", "")
-
-                    .strip()
-
-                )
 
         return data

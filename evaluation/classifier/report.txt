@@ -1,0 +1,17 @@
+Evaluating: aadhaar
+Evaluating: dl
+Evaluating: passport
+Evaluating: pan
+Evaluating: voterid
+
+======================================================================
+CLASSIFIER EVALUATION COMPLETE
+======================================================================
+Images Evaluated      : 995
+Correct Predictions   : 976
+Incorrect Predictions : 19
+Accuracy              : 98.09%
+Average Latency       : 378.53 ms
+Results CSV           : evaluation\classifier\results.csv
+Misclassified Folder  : evaluation\classifier\misclassified
+======================================================================

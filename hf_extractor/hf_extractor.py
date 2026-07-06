@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from inference import process_id
+from classifier_model.inference import process_id
 
 
 class HFExtractor:

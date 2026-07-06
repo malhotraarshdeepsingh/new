@@ -9,9 +9,11 @@ class Report:
 
         recommendations = []
 
-        if results["blur"]["blurry"]:
+        blur_score = results["blur"]["score"]
 
-            score -= 25
+        if blur_score < 80:
+
+            score -= (80 - blur_score)/4
 
             recommendations.append(
                 "Sharpen image."

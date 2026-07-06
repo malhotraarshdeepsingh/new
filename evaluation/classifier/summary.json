@@ -1,0 +1,11 @@
+{
+    "total_images": 995,
+    "correct_predictions": 976,
+    "incorrect_predictions": 19,
+    "accuracy": 98.09,
+    "macro_precision": 87.41,
+    "macro_recall": 93.35,
+    "macro_f1": 87.48,
+    "average_confidence": 0.9894,
+    "average_latency_ms": 378.53
+}

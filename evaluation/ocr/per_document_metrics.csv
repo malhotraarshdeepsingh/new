@@ -1,0 +1,7 @@
+document,images,avg_confidence,avg_latency_ms,avg_words
+aadhaar,20,0.8311,994.29,10.2
+cancelled_cheque,20,0.8907,2344.56,26.55
+dl,7,0.95,1849.32,24.43
+pan,20,0.8863,1302.32,14.2
+passport,11,0.7465,1154.63,11.27
+voterid,20,0.8449,2381.94,19.25

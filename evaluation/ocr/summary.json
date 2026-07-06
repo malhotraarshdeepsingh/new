@@ -1,0 +1,9 @@
+{
+    "total_images": 98,
+    "successful": 98,
+    "failed": 0,
+    "success_rate": 100.0,
+    "average_confidence": 0.8563,
+    "average_latency_ms": 1694.98,
+    "average_words": 17.34
+}

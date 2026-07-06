@@ -1,39 +1,70 @@
-RULES = {
+"""
+Cross-document matching rules.
 
-    ("pan", "aadhaar"):
+Each tuple represents two document types that should be compared.
+The listed fields are expected to match.
+"""
 
-        [
+MATCH_RULES = {
 
-            "name",
+    ("pan", "aadhaar"): [
+        "name",
+        "dob",
+    ],
 
-            "dob",
+    ("pan", "passport"): [
+        "name",
+        "dob",
+    ],
 
-        ],
+    ("pan", "driving_licence"): [
+        "name",
+        "dob",
+    ],
 
-    ("passport", "pan"):
+    ("pan", "voter_id"): [
+        "name",
+    ],
 
-        [
+    ("aadhaar", "passport"): [
+        "name",
+        "dob",
+    ],
 
-            "name",
+    ("aadhaar", "driving_licence"): [
+        "name",
+        "dob",
+        "address",
+    ],
 
-            "dob",
+    ("aadhaar", "utility_bill"): [
+        "address",
+    ],
 
-        ],
+    ("aadhaar", "bank_statement"): [
+        "name",
+        "address",
+    ],
 
-    ("gst_certificate", "business_pan"):
+    ("aadhaar", "passbook"): [
+        "name",
+    ],
 
-        [
+    ("gst_certificate", "business_pan"): [
+        "pan_number",
+    ],
 
-            "pan",
+    ("gst_certificate", "cin_certificate"): [
+        "company_name",
+    ],
 
-        ],
+    ("gst_certificate", "shop_establishment"): [
+        "business_name",
+        "address",
+    ],
 
-    ("gst_certificate", "cin_certificate"):
-
-        [
-
-            "company_name",
-
-        ],
+    ("cin_certificate", "business_pan"): [
+        "company_name",
+    ],
 
 }

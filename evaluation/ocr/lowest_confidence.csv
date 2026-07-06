@@ -1,0 +1,11 @@
+filename,document_type,words,average_confidence,latency_ms,status
+pass8.png,passport,0,0.0,258.67,Success
+pass2.png,passport,3,0.6664,874.09,Success
+FIL220701091111196GH9RP9YTIJ491P_jpg.rf.941172a0edd6fc22f1d888b9e3e0d4d8.jpg,voterid,10,0.6951,2668.12,Success
+pass7.png,passport,6,0.7137,628.36,Success
+pass4.png,passport,6,0.7187,784.83,Success
+0521_adhar_jpg.rf.99fa67b10d2b5f20f7db191e21d4594c.jpg,aadhaar,12,0.738,1948.64,Success
+06_01_2022_03_15_02_png_jpg.rf.cae39143cedd7e477135a6445035fe3d.jpg,aadhaar,1,0.7396,470.27,Success
+FIL220702152227221GHW5EIKU88GALA_jpg.rf.c4ec75c68a0638afe0421d31fedb80e3.jpg,voterid,19,0.7414,3094.69,Success
+0521_adhar_jpg.rf.7932d9f2ef83ef8ba27c466949f6f3df.jpg,aadhaar,10,0.7451,2246.87,Success
+FIL220702152227143M647GM45RR73U6_jpg.rf.ce2bae0ed06a0343950dbb00e1bcd056.jpg,voterid,9,0.7758,1208.98,Success

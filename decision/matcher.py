@@ -1,55 +1,97 @@
-from difflib import SequenceMatcher
+from rapidfuzz import fuzz
+
+from .rules import MATCH_RULES
+from .response import CrossDocumentMatch
 
 
 class Matcher:
 
-    @staticmethod
-    def similarity(a, b):
+    def __init__(
+        self,
+        threshold: float = 85.0,
+    ):
+        self.threshold = threshold
 
-        if not a or not b:
+    def similarity(
+        self,
+        value1,
+        value2,
+    ):
 
-            return 0
+        if not value1 or not value2:
+            return 0.0
 
-        return SequenceMatcher(
-            None,
-            str(a).lower(),
-            str(b).lower(),
-        ).ratio()
+        return float(
+            fuzz.token_sort_ratio(
+                str(value1),
+                str(value2),
+            )
+        )
 
-    def compare(self, doc1, doc2):
+    def match(
+        self,
+        documents,
+    ):
 
-        results = {}
+        matches = []
 
-        fields = [
+        lookup = {
+            d["document_type"]: d
+            for d in documents
+        }
 
-            "name",
-            "dob",
-            "address",
-            "pan",
-            "gstin",
-            "company_name",
+        for pair, fields in MATCH_RULES.items():
 
-        ]
-
-        for field in fields:
-
-            if field not in doc1:
+            if pair[0] not in lookup:
                 continue
 
-            if field not in doc2:
+            if pair[1] not in lookup:
                 continue
 
-            results[field] = round(
+            doc1 = lookup[pair[0]]
+            doc2 = lookup[pair[1]]
 
-                self.similarity(
+            field_scores = {}
 
-                    doc1[field],
-                    doc2[field],
+            scores = []
 
-                ),
+            for field in fields:
 
-                2,
+                score = self.similarity(
+
+                    doc1["fields"].get(field),
+
+                    doc2["fields"].get(field),
+
+                )
+
+                field_scores[field] = round(
+                    score,
+                    2,
+                )
+
+                scores.append(score)
+
+            overall = (
+                sum(scores) / len(scores)
+                if scores
+                else 0
+            )
+
+            matches.append(
+
+                CrossDocumentMatch(
+
+                    document_1=pair[0],
+
+                    document_2=pair[1],
+
+                    score=round(overall, 2),
+
+                    matched_fields=field_scores,
+
+                )
 
             )
 
-        return results
+        return matches
