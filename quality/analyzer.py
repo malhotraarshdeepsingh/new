@@ -5,6 +5,8 @@ from quality.brightness import Brightness
 from quality.contrast import Contrast
 from quality.glare import Glare
 from quality.resolution import Resolution
+from quality.skew import Skew
+from quality.perspective import Perspective
 from quality.report import Report
 
 
@@ -21,6 +23,10 @@ class QualityAnalyzer:
         self.glare = Glare()
 
         self.resolution = Resolution()
+
+        self.skew = Skew()
+
+        self.perspective = Perspective()
 
         self.report = Report()
 
@@ -60,6 +66,12 @@ class QualityAnalyzer:
 
             "resolution":
             self.resolution.analyze(image),
+
+            "skew":
+            self.skew.analyze(gray),
+
+            "perspective":
+            self.perspective.analyze(gray),
         }
 
         results.update(

@@ -63,3 +63,98 @@ Resolution Accuracy : 100.00%
 ======================================================================
 QUALITY EVALUATION FINISHED
 ======================================================================
+
+======================================================================
+QUALITY ANALYZER EVALUATION COMPLETE
+======================================================================
+Images Evaluated             : 10945
+
+Pass Accuracy               : 59.75%
+Blur Accuracy               : 75.66%
+Brightness Low Accuracy     : 92.38%
+Brightness High Accuracy    : 74.83%
+Contrast Accuracy           : 54.91%
+Glare Accuracy              : 44.39%
+Resolution Accuracy         : 21.56%
+Skew Accuracy               : 62.17%
+Perspective Accuracy        : 80.00%
+
+Average Score Error         : 18.40
+Average Latency             : 217.51 ms
+Results CSV                : C:\Users\Arsh\Documents\GitHub\kyc-kyb\evaluation\quality\results.csv
+======================================================================
+
+
+======================================================================
+PER DOCUMENT PERFORMANCE
+======================================================================
+
+aadhaar
+Images                     : 5819
+Pass Accuracy              : 64.44%
+Blur Accuracy              : 77.23%
+Brightness Low Accuracy    : 92.63%
+Brightness High Accuracy   : 76.13%
+Contrast Accuracy          : 54.37%
+Glare Accuracy             : 44.82%
+Resolution Accuracy        : 9.09%
+Skew Accuracy              : 43.36%
+Perspective Accuracy       : 85.20%
+Average Score Error        : 19.10
+
+pan
+Images                     : 2948
+Pass Accuracy              : 57.33%
+Blur Accuracy              : 67.50%
+Brightness Low Accuracy    : 92.20%
+Brightness High Accuracy   : 75.44%
+Contrast Accuracy          : 53.77%
+Glare Accuracy             : 35.35%
+Resolution Accuracy        : 55.39%
+Skew Accuracy              : 82.19%
+Perspective Accuracy       : 72.05%
+Average Score Error        : 17.47
+
+passport
+Images                     : 121
+Pass Accuracy              : 60.33%
+Blur Accuracy              : 92.56%
+Brightness Low Accuracy    : 87.60%
+Brightness High Accuracy   : 59.50%
+Contrast Accuracy          : 59.50%
+Glare Accuracy             : 36.36%
+Resolution Accuracy        : 9.09%
+Skew Accuracy              : 76.03%
+Perspective Accuracy       : 81.82%
+Average Score Error        : 19.25
+
+dl
+Images                     : 77
+Pass Accuracy              : 55.84%
+Blur Accuracy              : 88.31%
+Brightness Low Accuracy    : 94.81%
+Brightness High Accuracy   : 72.73%
+Contrast Accuracy          : 55.84%
+Glare Accuracy             : 53.25%
+Resolution Accuracy        : 9.09%
+Skew Accuracy              : 85.71%
+Perspective Accuracy       : 61.04%
+Average Score Error        : 17.81
+
+voterid
+Images                     : 1980
+Pass Accuracy              : 49.70%
+Blur Accuracy              : 81.67%
+Brightness Low Accuracy    : 92.12%
+Brightness High Accuracy   : 71.11%
+Contrast Accuracy          : 57.88%
+Glare Accuracy             : 56.72%
+Resolution Accuracy        : 9.09%
+Skew Accuracy              : 85.91%
+Perspective Accuracy       : 77.17%
+Average Score Error        : 17.71
+
+
+======================================================================
+QUALITY EVALUATION FINISHED
+======================================================================

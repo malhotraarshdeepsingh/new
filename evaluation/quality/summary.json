@@ -1,0 +1,72 @@
+{
+    "total_images": 10945,
+    "pass": {
+        "accuracy": 59.75,
+        "precision": 12.21,
+        "recall": 55.38,
+        "f1": 20.01
+    },
+    "blur": {
+        "accuracy": 75.66,
+        "precision": 42.35,
+        "recall": 93.77,
+        "f1": 58.35
+    },
+    "brightness_low": {
+        "accuracy": 92.38,
+        "precision": 91.71,
+        "recall": 17.79,
+        "f1": 29.8
+    },
+    "brightness_high": {
+        "accuracy": 74.83,
+        "precision": 24.9,
+        "recall": 87.74,
+        "f1": 38.79
+    },
+    "contrast": {
+        "accuracy": 54.91,
+        "precision": 26.56,
+        "recall": 13.59,
+        "f1": 17.98
+    },
+    "glare": {
+        "accuracy": 44.39,
+        "precision": 13.89,
+        "recall": 98.39,
+        "f1": 24.34
+    },
+    "resolution": {
+        "accuracy": 21.56,
+        "precision": 9.24,
+        "recall": 86.43,
+        "f1": 16.69
+    },
+    "skew": {
+        "accuracy": 62.17,
+        "precision": 19.21,
+        "recall": 98.59,
+        "f1": 32.15
+    },
+    "perspective": {
+        "accuracy": 80.0,
+        "precision": 12.78,
+        "recall": 20.6,
+        "f1": 15.78
+    },
+    "quality": {
+        "accuracy": 28.73,
+        "precision": 43.02,
+        "recall": 28.73,
+        "f1": 28.76
+    },
+    "score": {
+        "mae": 18.4,
+        "rmse": 22.93
+    },
+    "latency": {
+        "average": 217.51,
+        "minimum": 13.38,
+        "maximum": 397146.82
+    }
+}

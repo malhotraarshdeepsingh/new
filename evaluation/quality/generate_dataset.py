@@ -353,22 +353,17 @@ writer.writerow([
     "augmentation",
 
     "expected_quality",
-
     "expected_score",
 
     "blur",
-
     "brightness_low",
-
     "brightness_high",
-
     "contrast_low",
-
     "glare",
-
     "resolution_bad",
 
-    "tilt"
+    "skew",
+    "perspective",
 ])
 
 # ==========================================================
@@ -448,41 +443,84 @@ for document in DOCUMENTS:
             # Expected Labels
             # ------------------------------------------
 
-            expected_pass = (
-                aug_name == "original"
-            )
-
             blur = aug_name in {
-
                 "blur",
                 "motion_blur",
+            }
 
+            brightness_low = (
+                aug_name == "dark"
+            )
+
+            brightness_high = (
+                aug_name == "bright"
+            )
+
+            contrast_low = aug_name in {
+                "blur",
+                "motion_blur",
+                "jpeg",
+                "noise"
             }
 
             glare = (
                 aug_name == "glare"
             )
 
-            tilt = (
+            resolution_bad = (
+                aug_name == "crop"
+            )
+
+            skew = (
                 aug_name == "rotate"
             )
 
+            perspective = (
+                aug_name == "perspective"
+            )
+
+            EXPECTED_SCORES = {
+                "original": 95,
+                "blur": 60,
+                "motion_blur": 50,
+                "noise": 70,
+                "dark": 65,
+                "bright": 65,
+                "glare": 45,
+                "rotate": 75,
+                "crop": 60,
+                "jpeg": 70,
+                "perspective": 70,
+            }
+
+            expected_score = EXPECTED_SCORES[aug_name]
+
+            if expected_score >= 90:
+                expected_quality = "Excellent"
+            elif expected_score >= 75:
+                expected_quality = "Good"
+            elif expected_score >= 60:
+                expected_quality = "Fair"
+            else:
+                expected_quality = "Poor"
+
             writer.writerow([
-
                 filename,
-
                 document,
-
                 aug_name,
 
-                expected_pass,
+                expected_quality,
+                expected_score,
 
                 blur,
-
+                brightness_low,
+                brightness_high,
+                contrast_low,
                 glare,
+                resolution_bad,
 
-                tilt,
-
+                skew,
+                perspective,
             ])
 
             generated += 1

@@ -1,75 +1,190 @@
 class Report:
 
+    def clamp(
+        self,
+        value,
+        low,
+        high,
+    ):
+
+        return max(
+            low,
+            min(
+                value,
+                high,
+            ),
+        )
+
     def generate(
         self,
         results,
     ):
 
-        score = 100
+        score = 100.0
 
         recommendations = []
 
-        blur_score = results["blur"]["score"]
+        # --------------------------------------------------
+        # Blur
+        # --------------------------------------------------
 
-        if blur_score < 80:
+        blur = results["blur"]
 
-            score -= (80 - blur_score)/4
+        if blur["blurry"]:
 
-            recommendations.append(
-                "Sharpen image."
+            deduction = self.clamp(
+                (100 - blur["score"]) * 0.25,
+                0,
+                25,
             )
 
-        if results["contrast"]["low"]:
-
-            score -= 15
+            score -= deduction
 
             recommendations.append(
-                "Apply CLAHE."
+                "Image is blurry. Hold the camera steady and refocus."
             )
 
-        if results["brightness"]["low"]:
+        # --------------------------------------------------
+        # Brightness
+        # --------------------------------------------------
 
-            score -= 15
+        brightness = results["brightness"]
 
-            recommendations.append(
-                "Increase brightness."
-            )
-
-        if results["brightness"]["overexposed"]:
-
-            score -= 15
-
-            recommendations.append(
-                "Reduce exposure."
-            )
-
-        if results["glare"]["present"]:
-
-            score -= 20
-
-            recommendations.append(
-                "Retake without flash."
-            )
-
-        if not results["resolution"]["good"]:
+        if brightness["low"]:
 
             score -= 10
 
             recommendations.append(
-                "Higher resolution recommended."
+                "Increase ambient lighting."
             )
 
-        score = max(score, 0)
+        if brightness["overexposed"]:
 
-        if score >= 85:
+            score -= 10
+
+            recommendations.append(
+                "Reduce exposure or avoid direct light."
+            )
+
+        if brightness["histogram_clipping"]["low"]:
+
+            score -= 5
+
+        if brightness["histogram_clipping"]["high"]:
+
+            score -= 5
+
+        # --------------------------------------------------
+        # Contrast
+        # --------------------------------------------------
+
+        contrast = results["contrast"]
+
+        if contrast["low"]:
+
+            score -= 10
+
+            recommendations.append(
+                "Increase contrast or apply CLAHE."
+            )
+
+        # --------------------------------------------------
+        # Glare
+        # --------------------------------------------------
+
+        glare = results["glare"]
+
+        if glare["present"]:
+
+            if glare["severity"] == "High":
+
+                score -= 20
+
+            elif glare["severity"] == "Medium":
+
+                score -= 15
+
+            else:
+
+                score -= 8
+
+            recommendations.append(
+                "Retake the image without flash or reflections."
+            )
+
+            if glare["blocks_text"]:
+
+                score -= 10
+
+                recommendations.append(
+                    "Glare is obscuring document text."
+                )
+
+        # --------------------------------------------------
+        # Resolution
+        # --------------------------------------------------
+
+        resolution = results["resolution"]
+
+        if not resolution["good"]:
+
+            score -= 10
+
+            recommendations.append(
+                "Capture a higher resolution image."
+            )
+
+        # --------------------------------------------------
+        # Skew
+        # --------------------------------------------------
+
+        skew = results["skew"]
+
+        if skew["needs_correction"]:
+
+            score -= 8
+
+            recommendations.append(
+                "Align the document horizontally before capturing."
+            )
+
+        # --------------------------------------------------
+        # Perspective
+        # --------------------------------------------------
+
+        perspective = results["perspective"]
+
+        if perspective["correctable"]:
+
+            score -= 10
+
+            recommendations.append(
+                "Capture the document from directly above."
+            )
+
+        # --------------------------------------------------
+        # Clamp Score
+        # --------------------------------------------------
+
+        score = self.clamp(
+            score,
+            0,
+            100,
+        )
+
+        # --------------------------------------------------
+        # Quality Grade
+        # --------------------------------------------------
+
+        if score >= 90:
 
             quality = "Excellent"
 
-        elif score >= 70:
+        elif score >= 75:
 
             quality = "Good"
 
-        elif score >= 50:
+        elif score >= 60:
 
             quality = "Fair"
 
@@ -81,7 +196,10 @@ class Report:
 
             "quality": quality,
 
-            "score": score,
+            "score": round(
+                score,
+                2,
+            ),
 
             "recommendations": recommendations,
         }
