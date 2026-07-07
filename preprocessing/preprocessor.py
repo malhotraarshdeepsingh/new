@@ -1,5 +1,6 @@
 import cv2
 
+from preprocessing.planner import PreprocessingPlanner
 from preprocessing.resize import Resize
 from preprocessing.clahe import CLAHE
 from preprocessing.denoise import Denoise
@@ -11,6 +12,8 @@ from preprocessing.deskew import Deskew
 class Preprocessor:
 
     def __init__(self):
+
+        self.planner = PreprocessingPlanner()
 
         self.resize = Resize()
 
@@ -25,24 +28,75 @@ class Preprocessor:
         self.deskew = Deskew()
 
     def process(
+
         self,
+
         image_path,
+
         quality,
+
     ):
 
         image = cv2.imread(image_path)
 
-        if quality["blur"]["blurry"]:
-            image = self.sharpen.apply(image)
+        if image is None:
 
-        if quality["contrast"]["low"]:
-            image = self.clahe.apply(image)
+            raise ValueError(image_path)
 
-        if quality["brightness"]["low"]:
-            image = self.gamma.apply(image)
+        plan = self.planner.create_plan(
 
-        image = self.denoise.apply(image)
+            quality
 
-        image = self.resize.apply(image)
+        )
+
+        for step in plan:
+
+            if step == "deskew":
+
+                image = self.deskew.apply(image)
+
+            elif step == "resize":
+
+                image = self.resize.apply(image)
+
+            elif step == "gamma":
+
+                image = self.gamma.apply(
+
+                    image,
+
+                    quality["brightness"],
+
+                )
+
+            elif step == "clahe":
+
+                image = self.clahe.apply(
+
+                    image,
+
+                    quality["contrast"],
+
+                )
+
+            elif step == "denoise":
+
+                image = self.denoise.apply(
+
+                    image,
+
+                    quality["noise"],
+
+                )
+
+            elif step == "sharpen":
+
+                image = self.sharpen.apply(
+
+                    image,
+
+                    quality["blur"],
+
+                )
 
         return image

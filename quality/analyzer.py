@@ -8,7 +8,7 @@ from quality.resolution import Resolution
 from quality.skew import Skew
 from quality.perspective import Perspective
 from quality.report import Report
-
+from quality.noise import Noise
 
 class QualityAnalyzer:
 
@@ -29,6 +29,8 @@ class QualityAnalyzer:
         self.perspective = Perspective()
 
         self.report = Report()
+
+        self.noise = Noise()
 
     def analyze(
         self,
@@ -69,6 +71,9 @@ class QualityAnalyzer:
 
             "skew":
             self.skew.analyze(gray),
+
+            "noise":
+            self.noise.analyze(gray), 
 
             "perspective":
             self.perspective.analyze(gray),
