@@ -99,4 +99,8 @@ class Preprocessor:
 
                 )
 
-        return image
+        return {
+            "image": image,
+            "plan": plan,
+            "steps_applied": plan,
+        }

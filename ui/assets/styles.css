@@ -1,0 +1,37 @@
+/* Hide Streamlit default */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header {
+    visibility: hidden;
+}
+
+/* Main */
+
+.block-container{
+
+    padding-top:2rem;
+
+    padding-bottom:2rem;
+
+}
+
+/* Metric cards */
+
+div[data-testid="metric-container"]{
+
+    border-radius:14px;
+
+    padding:16px;
+
+    border:1px solid #31333F;
+
+    background:#18191F;
+
+}

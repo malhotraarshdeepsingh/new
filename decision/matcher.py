@@ -8,7 +8,7 @@ class Matcher:
 
     def __init__(
         self,
-        threshold: float = 85.0,
+        threshold: float = 75.0,
     ):
         self.threshold = threshold
 

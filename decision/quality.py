@@ -45,6 +45,8 @@ class QualityChecker:
 
             )
 
+            score = float(score) / 100
+
             if score < self.threshold:
 
                 passed = False
@@ -63,7 +65,7 @@ class QualityChecker:
 
                 )
 
-            if quality.get("blur"):
+            if quality["blur"]["blurry"]:
 
                 warnings.append(
 
@@ -71,7 +73,7 @@ class QualityChecker:
 
                 )
 
-            if quality.get("glare"):
+            if quality["glare"]["present"]:
 
                 warnings.append(
 
@@ -79,7 +81,7 @@ class QualityChecker:
 
                 )
 
-            if quality.get("tilt", 0) > 10:
+            if quality["skew"]["needs_correction"]:
 
                 warnings.append(
 

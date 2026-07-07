@@ -7,7 +7,7 @@ class Glare:
     def __init__(
         self,
         bright_threshold=220,
-        glare_percentage=2.0,
+        glare_percentage=10.0,
         border_margin=0.05,
         min_area=1500,
     ):

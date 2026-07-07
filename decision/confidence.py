@@ -56,7 +56,7 @@ class ConfidenceCalculator:
 
                     1,
 
-                )
+                ) / 100
 
             )
 
@@ -74,7 +74,7 @@ class ConfidenceCalculator:
 
                     1,
 
-                )
+                ) / 100
 
             )
 
