@@ -242,6 +242,10 @@ class Orchestrator:
 
             )
 
+            print("=" * 70)
+            print(f"Processed Image : {Path(processed_path).name}")
+            print("=" * 70)
+
             # =====================================================
             # Classification
             # =====================================================
@@ -386,7 +390,13 @@ class Orchestrator:
                         "lines": ocr_result["lines"],
                     }
                 },
-                "extraction": extractor_result,
+
+                "fields": extractor_result["result"],
+                "extraction": {
+                    "model": extractor_result["model"],
+                    "time_taken": extractor_result["time_taken"],
+                    "success": extractor_result["success"],
+                },
                 "validation": None,
                 "status": "success",
                 "processing_time": elapsed,

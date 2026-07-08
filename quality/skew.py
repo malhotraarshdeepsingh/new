@@ -6,7 +6,7 @@ class Skew:
 
     def __init__(
         self,
-        threshold=2.0,
+        threshold=25.0,
     ):
 
         self.threshold = threshold

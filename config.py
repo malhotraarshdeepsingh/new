@@ -11,7 +11,7 @@ client = OpenAI(
     api_key=OPENROUTER_API_KEY
 )
 
-DEFAULT_MODEL = "qwen/qwen3-14b"
+DEFAULT_MODEL = "qwen/qwen-2.5-7b-instruct"
 DEFAULT_VLM = "qwen/qwen3-vl-8b-instruct"
 PROMPT_DIR = "extractor/prompts"
 TEMPERATURE = 0

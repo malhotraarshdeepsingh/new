@@ -37,7 +37,7 @@ class Router:
 
     def __init__(
         self,
-        threshold: float = 0.95,
+        threshold: float = 0.97,
     ):
 
         self.threshold = threshold

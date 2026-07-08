@@ -1,0 +1,37 @@
+# Environment
+python-dotenv
+
+# UI
+streamlit
+
+# AI
+openai
+
+# OCR
+paddlepaddle == 3.0.0
+paddleocr == 2.8.1
+
+# Computer Vision
+opencv-python
+Pillow
+numpy
+
+# Deep Learning
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+torchaudio
+
+# Document Classification
+ultralytics
+
+# Validation
+pydantic
+
+# Data
+pandas
+
+# Utilities
+PyYAML
+requests
+tqdm

@@ -137,13 +137,13 @@ def render(document):
 
             if document.get(
 
-                "processed_image_path"
+                "processed_image"
 
             ):
 
                 st.image(
 
-                    document["processed_image_path"],
+                    document["processed_image"],
 
                     use_container_width=True,
 
@@ -187,10 +187,10 @@ def render(document):
 
         print(ocr)
 
+        words = ocr.get("words", 0)
+
         st.write(
-
-            f"Words : {len(ocr.get('words'))}"
-
+            f"Words : {words}"
         )
 
         st.write(
