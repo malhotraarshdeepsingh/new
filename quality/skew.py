@@ -94,7 +94,7 @@ class Skew:
 
             "angle": round(
                 average,
-                2,
+                15,
             ),
 
             "needs_correction": abs(
@@ -103,6 +103,6 @@ class Skew:
 
             "confidence": round(
                 confidence,
-                2,
+                15,
             ),
         }

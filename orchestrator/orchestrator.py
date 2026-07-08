@@ -136,528 +136,542 @@ class Orchestrator:
 
         return temp_path
     
-def _process_document(
-    self,
-    image_path,
-    index,
-    total,
-):
-
-    logger.info("-" * 70)
-    logger.info(
-        f"Processing Document {index}/{total}"
-    )
-    logger.info("-" * 70)
-
-    logger.info(
-        f"Image : {Path(image_path).name}"
-    )
-
-    start = time.time()
-
-    try:
-
-        # =====================================================
-        # Quality Analysis
-        # =====================================================
-
-        logger.info("")
-        logger.info("[STEP 1] Quality Analysis")
-
-        quality = self.quality.analyze(
-            image_path
-        )
-
-        logger.info(
-            f"Quality Score : {quality['score']}"
-        )
-
-        logger.info(
-            f"Quality Grade : {quality['quality']}"
-        )
-
-        if quality["recommendations"]:
-
-            logger.info(
-                "Recommendations:"
-            )
-
-            for recommendation in quality[
-                "recommendations"
-            ]:
-
-                logger.info(
-                    f"  • {recommendation}"
-                )
-
-        # =====================================================
-        # Preprocessing
-        # =====================================================
-
-        logger.info("")
-        logger.info(
-            "[STEP 2] Image Preprocessing"
-        )
-
-        preprocessing = self.preprocessor.process(
-
-            image_path=image_path,
-
-            quality=quality,
-
-        )
-
-        processed_image = preprocessing[
-            "image"
-        ]
-
-        operations = preprocessing.get(
-
-            "steps_applied",
-
-            [],
-        )
-
-        if operations:
-
-            logger.info(
-                "Operations Applied:"
-            )
-
-            for operation in operations:
-
-                logger.info(
-                    f"  ✓ {operation}"
-                )
-
-        else:
-
-            logger.info(
-                "No preprocessing required."
-            )
-
-        processed_path = self._save_temp_image(
-
-            processed_image
-
-        )
-
-        # =====================================================
-        # Classification
-        # =====================================================
-
-        logger.info("")
-        logger.info(
-            "[STEP 3] Document Classification"
-        )
-
-        classification = self.router.classify(
-
-            processed_path
-
-        )
-
-        logger.info(
-            f"Document Type : "
-            f"{classification['document_type']}"
-        )
-
-        logger.info(
-            f"Confidence : "
-            f"{classification['confidence']:.4f}"
-        )
-
-        logger.info(
-            f"Source : "
-            f"{classification['source'].upper()}"
-        )
-
-        # =====================================================
-        # OCR
-        # =====================================================
-
-        logger.info("")
-        logger.info("[STEP 4] OCR Extraction")
-
-        ocr_result = self.ocr.extract(
-            processed_path,
-            save_json=True,
-            save_visualization=True,
-            save_crops=False,
-        )
-
-        logger.info(
-            f"Average Confidence : "
-            f"{ocr_result['average_confidence']:.4f}"
-        )
-
-        logger.info(
-            f"Text Extracted : "
-            f"{len(ocr_result['text'])} characters"
-        )
-
-        # =====================================================
-        # Extraction
-        # =====================================================
-        logger.info("")
-        logger.info("[STEP 5] Data Extraction")
-
-        extractor_result = self.extractor.extract(
-            document_type=classification["document_type"],
-            ocr_text=ocr_result["raw_text"],
-        )
-
-        if extractor_result["success"]:
-            
-            logger.info(
-                "Data Extraction Successful"
-            )
-
-            logger.info(
-                f"Extracted Results : "
-                f"{len(extractor_result)}"
-            )
-
-            logger.info(
-                f"Time: {extractor_result['time_taken']}"
-            )
-
-        else:
-
-            logger.error(
-                "Data Extraction Failed"
-            )
-
-            logger.error(
-                f"Error: {extractor_result['error']}"
-            )
-
-
-
-        # =====================================================
-        # Build Document Object
-        # =====================================================
-
-        elapsed = round(
-
-            time.time() - start,
-
-            2,
-
-        )
-
-        document = {
-
-            "image_path": image_path,
-
-            "processed_image": processed_path,
-
-            "document_type": classification[
-                "document_type"
-            ],
-
-            "quality": quality,
-
-            "preprocessing": {
-
-                "operations": operations,
-
-            },
-
-            "classification": classification,
-
-            "processing_time": elapsed,
-
-            "status": "success",
-
-            # Future 
-            "ocr": {
-                "raw_text": ocr_result["raw_text"],
-                "average_confidence": ocr_result["average_confidence"
-                ],
-                "lines": len(ocr_result["lines"]),
-                "words": len(ocr_result["words"]),
-                "debug": {
-                    "json_path": ocr_result["json_path"],
-                    "visualization_path": ocr_result[
-                        "visualization_path"
-                    ],
-                    "words": ocr_result["words"],
-                    "lines": ocr_result["lines"],
-                }
-            },
-            "extraction": extractor_result,
-            "validation": None,
-            "status": "success",
-            "processing_time": elapsed,
-        }
-
-        logger.info("")
-        logger.info(
-            f"✓ Document processed in "
-            f"{elapsed}s"
-        )
-
-        logger.info("-" * 70)
-
-        return document
-
-    except Exception as e:
-
-        elapsed = round(
-
-            time.time() - start,
-
-            2,
-
-        )
-
-        logger.exception(
-            "Document Processing Failed"
-        )
-
-        return {
-
-            "image_path": image_path,
-
-            "status": "failed",
-
-            "error": str(e),
-
-            "processing_time": elapsed,
-
-        }
-    
-def verify_case(
-    self,
-    workflow,
-    images,
-):
-
-    start = time.time()
-
-    case = self._create_case(
-
-        workflow,
-
-        images,
-
-    )
-
-    total = len(images)
-
-    for index, image_path in enumerate(
-
-        images,
-
-        start=1,
-
+    def _process_document(
+        self,
+        image_path,
+        index,
+        total,
     ):
 
-        document = self._process_document(
+        logger.info("-" * 70)
+        logger.info(
+            f"Processing Document {index}/{total}"
+        )
+        logger.info("-" * 70)
 
-            image_path=image_path,
-
-            index=index,
-
-            total=total,
-
+        logger.info(
+            f"Image : {Path(image_path).name}"
         )
 
-        if document["status"] == "success":
+        start = time.time()
 
-            document_type = document[
-                "document_type"
-            ]
+        try:
 
-            if document_type in case["documents"]:
+            # =====================================================
+            # Quality Analysis
+            # =====================================================
 
-                logger.warning(
+            logger.info("")
+            logger.info("[STEP 1] Quality Analysis")
 
-                    f"{document_type} already exists. "
+            quality = self.quality.analyze(
+                image_path
+            )
 
-                    "Overwriting previous document."
+            logger.info(
+                f"Quality Score : {quality['score']}"
+            )
 
+            logger.info(
+                f"Quality Grade : {quality['quality']}"
+            )
+
+            if quality["recommendations"]:
+
+                logger.info(
+                    "Recommendations:"
                 )
 
-            case["documents"][
+                for recommendation in quality[
+                    "recommendations"
+                ]:
 
-                document_type
+                    logger.info(
+                        f"  • {recommendation}"
+                    )
 
-            ] = document
+            # =====================================================
+            # Preprocessing
+            # =====================================================
 
-            case["metadata"][
+            logger.info("")
+            logger.info(
+                "[STEP 2] Image Preprocessing"
+            )
 
-                "processed_documents"
+            preprocessing = self.preprocessor.process(
 
-            ] += 1
+                image_path=image_path,
 
-        else:
-
-            logger.error(
-
-                f"Failed to process "
-
-                f"{Path(image_path).name}"
+                quality=quality,
 
             )
 
-            case["metadata"][
+            processed_image = preprocessing[
+                "image"
+            ]
 
-                "failed_documents"
+            operations = preprocessing.get(
 
-            ] += 1
+                "steps_applied",
 
-    # ======================================================
-    # Future Pipeline
-    # ======================================================
+                [],
+            )
 
-    # =====================================================
-    # Decision Engine
-    # =====================================================
+            if operations:
 
-    logger.info("")
-    logger.info("=" * 70)
-    logger.info("Running Decision Engine")
-    logger.info("=" * 70)
+                logger.info(
+                    "Operations Applied:"
+                )
 
-    documents = list(
-        case["documents"].values()
-    )
+                for operation in operations:
 
-    decision = self.decision.evaluate(
+                    logger.info(
+                        f"  ✓ {operation}"
+                    )
 
-        workflow=workflow,
+            else:
 
-        documents=documents,
+                logger.info(
+                    "No preprocessing required."
+                )
 
-    )
+            processed_path = self._save_temp_image(
 
-    case["decision"] = decision.model_dump()
+                processed_image
 
-    logger.info(
-        f"Status : {decision.status.name}"
-    )
+            )
 
-    logger.info(
-        f"Confidence : {decision.confidence}%"
-    )
+            # =====================================================
+            # Classification
+            # =====================================================
 
-    logger.info(
-        f"Verified Documents : "
-        f"{len(decision.verified_documents)}"
-    )
+            logger.info("")
+            logger.info(
+                "[STEP 3] Document Classification"
+            )
 
-    logger.info(
-        f"Missing Documents : "
-        f"{len(decision.missing_documents)}"
-    )
+            classification = self.router.classify(
 
-    logger.info(
-        f"Recommendations : "
-        f"{len(decision.recommendations)}"
-    )
+                processed_path
 
-    logger.info("=" * 70)
+            )
 
-    case["status"] = decision.status.name
+            logger.info(
+                f"Document Type : "
+                f"{classification['document_type']}"
+            )
 
-    case["metadata"][
+            logger.info(
+                f"Confidence : "
+                f"{classification['confidence']:.4f}"
+            )
 
-        "processing_time"
+            logger.info(
+                f"Source : "
+                f"{classification['source'].upper()}"
+            )
 
-    ] = round(
+            # =====================================================
+            # OCR
+            # =====================================================
 
-        time.time() - start,
+            logger.info("")
+            logger.info("[STEP 4] OCR Extraction")
 
-        2,
+            ocr_result = self.ocr.extract(
+                processed_path,
+                save_json=True,
+                save_visualization=True,
+                save_crops=False,
+            )
 
-    )
+            logger.info(
+                f"Average Confidence : "
+                f"{ocr_result['average_confidence']:.4f}"
+            )
 
-    logger.info("")
+            logger.info(
+                f"Text Extracted : "
+                f"{len(ocr_result['raw_text'])} characters"
+            )
 
-    logger.info("=" * 70)
+            # =====================================================
+            # Extraction
+            # =====================================================
+            logger.info("")
+            logger.info("[STEP 5] Data Extraction")
 
-    logger.info(
+            extractor_result = self.extractor.extract(
+                document_type=classification["document_type"],
+                ocr_text=ocr_result["raw_text"],
+            )
 
-        "VERIFICATION COMPLETE"
+            if extractor_result["success"]:
+                
+                logger.info(
+                    "Data Extraction Successful"
+                )
 
-    )
+                logger.info(
+                    f"Extracted Results : "
+                    f"{len(extractor_result)}"
+                )
 
-    logger.info("=" * 70)
+                logger.info(
+                    f"Time: {extractor_result['time_taken']}"
+                )
 
-    logger.info(
+            else:
 
-        f"Workflow             : "
+                logger.error(
+                    "Data Extraction Failed"
+                )
 
-        f"{workflow.upper()}"
+                logger.error(
+                    f"Error: {extractor_result['error']}"
+                )
 
-    )
 
-    logger.info(
 
-        f"Documents Uploaded   : "
+            # =====================================================
+            # Build Document Object
+            # =====================================================
 
-        f"{case['metadata']['total_documents']}"
+            elapsed = round(
 
-    )
+                time.time() - start,
 
-    logger.info(
-        f"final Decision Status  : "
-        f"{case['status']}"
-    )
+                2,
 
-    logger.info(
-        f"final Decision Confidence  : "
-        f"{decision.confidence}%"
-    )
+            )
 
-    logger.info(
+            document = {
 
-        f"Documents Processed  : "
+                "image_path": image_path,
 
-        f"{case['metadata']['processed_documents']}"
+                "processed_image": processed_path,
 
-    )
+                "document_type": classification[
+                    "document_type"
+                ],
 
-    logger.info(
+                "quality": quality,
 
-        f"Documents Failed     : "
+                "preprocessing": {
 
-        f"{case['metadata']['failed_documents']}"
+                    "operations": operations,
 
-    )
+                },
 
-    logger.info(
+                "classification": classification,
 
-        f"Total Time           : "
+                "processing_time": elapsed,
 
-        f"{case['metadata']['processing_time']} sec"
+                "status": "success",
 
-    )
+                # Future 
+                "ocr": {
+                    "raw_text": ocr_result["raw_text"],
+                    "average_confidence": ocr_result["average_confidence"
+                    ],
+                    "lines": len(ocr_result["lines"]),
+                    "words": len(ocr_result["words"]),
+                    "debug": {
+                        "json_path": ocr_result["json_path"],
+                        "visualization_path": ocr_result[
+                            "visualization_path"
+                        ],
+                        "words": ocr_result["words"],
+                        "lines": ocr_result["lines"],
+                    }
+                },
+                "extraction": extractor_result,
+                "validation": None,
+                "status": "success",
+                "processing_time": elapsed,
+            }
 
-    if decision.missing_documents:
+            logger.info("")
+            logger.info(
+                f"✓ Document processed in "
+                f"{elapsed}s"
+            )
+
+            logger.info("-" * 70)
+
+            return document
+
+        except Exception as e:
+
+            elapsed = round(
+
+                time.time() - start,
+
+                2,
+
+            )
+
+            logger.exception(
+                "Document Processing Failed"
+            )
+
+            return {
+
+                "image_path": image_path,
+
+                "status": "failed",
+
+                "error": str(e),
+
+                "processing_time": elapsed,
+
+            }
+        
+    def verify_case(
+        self,
+        workflow,
+        images,
+    ):
+
+        start = time.time()
+
+        case = self._create_case(
+
+            workflow,
+
+            images,
+
+        )
+
+        total = len(images)
+
+        for index, image_path in enumerate(
+
+            images,
+
+            start=1,
+
+        ):
+
+            document = self._process_document(
+
+                image_path=image_path,
+
+                index=index,
+
+                total=total,
+
+            )
+
+            print("=" * 60)
+            print(document["status"])
+
+            if document["status"] == "success":
+                print(document["document_type"])
+            else:
+                print(document.get("error"))
+            print("=" * 60)
+
+            if document["status"] == "success":
+
+                document_type = document[
+                    "document_type"
+                ]
+
+                if document_type in case["documents"]:
+
+                    logger.warning(
+
+                        f"{document_type} already exists. "
+
+                        "Overwriting previous document."
+
+                    )
+
+                case["documents"][
+
+                    document_type
+
+                ] = document
+
+                case["metadata"][
+
+                    "processed_documents"
+
+                ] += 1
+
+            else:
+
+                logger.error(
+
+                    f"Failed to process "
+
+                    f"{Path(image_path).name}"
+
+                )
+
+                case["metadata"][
+
+                    "failed_documents"
+
+                ] += 1
+
+        # ======================================================
+        # Future Pipeline
+        # ======================================================
+
+        print("=" * 60)
+        print("DOCUMENTS STORED:", len(case["documents"]))
+        print(case["documents"].keys())
+        print("=" * 60)
+
+        # =====================================================
+        # Decision Engine
+        # =====================================================
+
+        logger.info("")
+        logger.info("=" * 70)
+        logger.info("Running Decision Engine")
+        logger.info("=" * 70)
+
+        documents = list(
+            case["documents"].values()
+        )
+
+        decision = self.decision_engine.evaluate(
+
+            workflow=workflow,
+
+            documents=documents,
+
+        )
+
+        case["decision"] = decision.model_dump()
 
         logger.info(
-            f"Missing Documents    : "
+            f"Status : {decision.status.name}"
+        )
+
+        logger.info(
+            f"Confidence : {decision.confidence}%"
+        )
+
+        logger.info(
+            f"Verified Documents : "
+            f"{len(decision.verified_documents)}"
+        )
+
+        logger.info(
+            f"Missing Documents : "
             f"{len(decision.missing_documents)}"
         )
 
-        for doc in decision.missing_documents:
-
-            logger.info(f"  • {doc}")
-
-    if decision.recommendations:
-        
         logger.info(
-            f"Recommendations      : "
+            f"Recommendations : "
             f"{len(decision.recommendations)}"
         )
 
-        for rec in decision.recommendations:
+        logger.info("=" * 70)
 
-            logger.info(f"  • {rec}")
+        case["status"] = decision.status.name
 
-    logger.info("=" * 70)
+        case["metadata"][
 
-    return case
+            "processing_time"
+
+        ] = round(
+
+            time.time() - start,
+
+            2,
+
+        )
+
+        logger.info("")
+
+        logger.info("=" * 70)
+
+        logger.info(
+
+            "VERIFICATION COMPLETE"
+
+        )
+
+        logger.info("=" * 70)
+
+        logger.info(
+
+            f"Workflow             : "
+
+            f"{workflow.upper()}"
+
+        )
+
+        logger.info(
+
+            f"Documents Uploaded   : "
+
+            f"{case['metadata']['total_documents']}"
+
+        )
+
+        logger.info(
+            f"final Decision Status  : "
+            f"{case['status']}"
+        )
+
+        logger.info(
+            f"final Decision Confidence  : "
+            f"{decision.confidence}%"
+        )
+
+        logger.info(
+
+            f"Documents Processed  : "
+
+            f"{case['metadata']['processed_documents']}"
+
+        )
+
+        logger.info(
+
+            f"Documents Failed     : "
+
+            f"{case['metadata']['failed_documents']}"
+
+        )
+
+        logger.info(
+
+            f"Total Time           : "
+
+            f"{case['metadata']['processing_time']} sec"
+
+        )
+
+        if decision.missing_documents:
+
+            logger.info(
+                f"Missing Documents    : "
+                f"{len(decision.missing_documents)}"
+            )
+
+            for doc in decision.missing_documents:
+
+                logger.info(f"  • {doc}")
+
+        if decision.recommendations:
+            
+            logger.info(
+                f"Recommendations      : "
+                f"{len(decision.recommendations)}"
+            )
+
+            for rec in decision.recommendations:
+
+                logger.info(f"  • {rec}")
+
+        logger.info("=" * 70)
+
+        return case

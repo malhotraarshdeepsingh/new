@@ -37,7 +37,7 @@ class Router:
 
     def __init__(
         self,
-        threshold: float = 0.80,
+        threshold: float = 0.95,
     ):
 
         self.threshold = threshold
@@ -187,7 +187,7 @@ class Router:
             f"Confidence : {hf['confidence']:.4f}"
         )
 
-        if hf["confidence"] >= self.F:
+        if hf["confidence"] >= self.threshold:
 
             logger.info(
                 "High confidence prediction."

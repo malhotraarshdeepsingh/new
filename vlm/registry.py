@@ -6,12 +6,6 @@ from vlm.validators.classification_validator import ClassificationValidator
 from vlm.schemas.language import LanguageSchema
 from vlm.validators.language_validator import LanguageValidator
 
-from vlm.schemas.quality import QualitySchema
-from vlm.validators.quality_validator import QualityValidator
-
-from vlm.schemas.tampering import TamperingSchema
-from vlm.validators.tampering_validator import TamperingValidator
-
 
 VLM_REGISTRY = {
 

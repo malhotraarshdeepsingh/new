@@ -65,11 +65,13 @@ class DocumentExtractor:
             encoding="utf-8"
         )
 
-        user_prompt = f"""
-OCR TEXT
+        print(f"RAW TEXT: {ocr_text}")
 
-{ocr_text}
-"""
+        user_prompt = f"""
+        OCR TEXT
+
+        {ocr_text}
+        """
 
         last_error = None
 
@@ -99,7 +101,13 @@ OCR TEXT
                     ],
                 )
 
-                raw_response = response.choices[0].message.content
+                print(f"Raw model response: {response}")
+                message = response.choices[0].message
+                print(f"Model response: {message.content}")
+                raw_response = message.content
+
+                if raw_response is None:
+                    raise ValueError("Model returned empty response.")
 
                 result = json.loads(raw_response)
 

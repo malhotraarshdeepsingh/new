@@ -1,22 +1,22 @@
 case_id,category,workflow,expected,predicted,correct,confidence,verified_documents,missing_documents,recommendations,cross_matches,latency_ms
-APPROVAL_001,approvals,kyc,ACCEPT,MANUAL_REVIEW,False,92.02,"aadhaar,pan,utility_bill",,,9,0.21
-APPROVAL_002,approvals,kyc,ACCEPT,ACCEPT,True,98.5,"passport,pan,bank_statement",,,3,0.12
-APPROVAL_003,approvals,kyc,ACCEPT,ACCEPT,True,98.5,"driving_licence,pan,utility_bill",,,2,0.09
-APPROVAL_004,approvals,kyb,ACCEPT,MANUAL_REVIEW,False,75.06,"gst_certificate,shop_establishment,cin_certificate",,,4,0.15
-APPROVAL_005,approvals,kyb,ACCEPT,MANUAL_REVIEW,False,76.62,"gst_certificate,shop_establishment,partnership",,,2,0.09
-EDGE_001,edge_cases,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,79.75,"aadhaar,pan",address,Upload one document for 'address'.,1,0.23
-EDGE_002,edge_cases,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,82.88,"aadhaar,pan",address,Upload one document for 'address'.,1,0.07
-EDGE_003,edge_cases,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,86.0,"aadhaar,pan",address,Upload one document for 'address'.,1,0.08
-EDGE_004,edge_cases,kyc,RETAKE_IMAGE,NEED_MORE_DOCUMENTS,False,98.5,"aadhaar,pan",address,Upload one document for 'address'.,1,0.09
-CLASSIFIER_001,low_classifier,kyc,USE_VLM,USE_VLM,True,84.25,pan,"identity,address",Run Vision Language Model for low-confidence document.; Upload one document for 'identity'.; Upload one document for 'address'.,0,0.08
-CLASSIFIER_002,low_classifier,kyc,USE_VLM,USE_VLM,True,87.5,aadhaar,"tax,address",Run Vision Language Model for low-confidence document.; Upload one document for 'tax'.; Upload one document for 'address'.,0,0.07
-QUALITY_001,low_quality,kyc,RETAKE_IMAGE,RETAKE_IMAGE,True,84.75,pan,"identity,address",Retake the document image under better lighting.; Upload one document for 'identity'.; Upload one document for 'address'.,0,0.08
-QUALITY_002,low_quality,kyc,RETAKE_IMAGE,RETAKE_IMAGE,True,88.5,pan,"identity,address",Retake the document image under better lighting.; Upload one document for 'identity'.; Upload one document for 'address'.,0,0.07
-QUALITY_003,low_quality,kyc,RETAKE_IMAGE,RETAKE_IMAGE,True,89.75,pan,"identity,address",Retake the document image under better lighting.; Upload one document for 'identity'.; Upload one document for 'address'.,0,0.06
-MISSING_001,missing_documents,kyc,NEED_MORE_DOCUMENTS,NEED_MORE_DOCUMENTS,True,98.5,pan,"identity,address",Upload one document for 'identity'.; Upload one document for 'address'.,0,0.12
-MISSING_002,missing_documents,kyb,NEED_MORE_DOCUMENTS,NEED_MORE_DOCUMENTS,True,98.5,business_pan,"business_address,constitution",Upload one document for 'business_address'.; Upload one document for 'constitution'.,0,0.06
-MISSING_003,missing_documents,kyb,NEED_MORE_DOCUMENTS,NEED_MORE_DOCUMENTS,True,73.5,gst_certificate,"business_address,constitution",Upload one document for 'business_address'.; Upload one document for 'constitution'.,1,0.06
-REVIEW_001,review,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,95.78,"aadhaar,pan",address,Upload one document for 'address'.,1,0.07
-REVIEW_002,review,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,97.25,"aadhaar,pan",address,Upload one document for 'address'.,1,0.08
-REVIEW_003,review,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,98.5,"aadhaar,pan",address,Upload one document for 'address'.,1,0.08
-REVIEW_004,review,kyc,MANUAL_REVIEW,NEED_MORE_DOCUMENTS,False,98.5,"aadhaar,pan",address,Upload one document for 'address'.,1,0.06
+APPROVAL_001,approvals,kyc,ACCEPT,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+APPROVAL_002,approvals,kyc,ACCEPT,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+APPROVAL_003,approvals,kyc,ACCEPT,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+APPROVAL_004,approvals,kyb,ACCEPT,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+APPROVAL_005,approvals,kyb,ACCEPT,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+EDGE_001,edge_cases,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+EDGE_002,edge_cases,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+EDGE_003,edge_cases,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+EDGE_004,edge_cases,kyc,RETAKE_IMAGE,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+CLASSIFIER_001,low_classifier,kyc,USE_VLM,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+CLASSIFIER_002,low_classifier,kyc,USE_VLM,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+QUALITY_001,low_quality,kyc,RETAKE_IMAGE,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+QUALITY_002,low_quality,kyc,RETAKE_IMAGE,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+QUALITY_003,low_quality,kyc,RETAKE_IMAGE,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+MISSING_001,missing_documents,kyc,NEED_MORE_DOCUMENTS,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+MISSING_002,missing_documents,kyb,NEED_MORE_DOCUMENTS,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+MISSING_003,missing_documents,kyb,NEED_MORE_DOCUMENTS,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+REVIEW_001,review,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+REVIEW_002,review,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+REVIEW_003,review,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0
+REVIEW_004,review,kyc,MANUAL_REVIEW,ERROR,False,0,,,'bool' object is not subscriptable,0,0

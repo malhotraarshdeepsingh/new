@@ -59,7 +59,7 @@ class PassbookValidator(BaseValidator):
 
         ]:
 
-            data[field] = self.clean_text(
+            data[field] = self.clean_string(
                 data.get(field)
             )
 

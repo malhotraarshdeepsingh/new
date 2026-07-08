@@ -54,6 +54,10 @@ class OCR:
 
             "words": [],
 
+            "json_path": None,
+
+            "visualization_path": None,
+
         }
 
         confidences = []
@@ -246,6 +250,8 @@ class OCR:
 
                 )
 
+            output["json_path"] = str(json_path)
+
         if save_visualization:
 
             vis_path = (
@@ -263,6 +269,8 @@ class OCR:
                 visual,
 
             )
+
+            output["visualization_path"] = str(vis_path)
 
         return output
 
