@@ -1,6 +1,9 @@
 import streamlit as st
 
 from components.field_table import render as field_table
+from components.quality_card import render as quality_card
+from components.ocr_card import render as ocr_card
+from components.extraction_card import render as extraction_card
 
 
 def render(document):
@@ -157,62 +160,16 @@ def render(document):
 
         )
 
-        field_table(
-
+        extraction_card(
             extraction
-
         )
 
         st.divider()
 
-        st.markdown(
-
-            "### Quality Report"
-
+        quality_card(
+            quality
         )
 
-        st.json(
-
-            quality,
-
-            expanded=False,
-
+        ocr_card(
+            ocr
         )
-
-        st.markdown(
-
-            "### OCR"
-
-        )
-
-        print(ocr)
-
-        words = ocr.get("words", 0)
-
-        st.write(
-            f"Words : {words}"
-        )
-
-        st.write(
-
-            f"Confidence : {round(ocr.get('average_confidence',0)*100,2)}%"
-
-        )
-
-        if ocr.get(
-
-            "raw_text"
-
-        ):
-
-            with st.expander(
-
-                "View OCR Text"
-
-            ):
-
-                st.text(
-
-                    ocr["raw_text"]
-
-                )

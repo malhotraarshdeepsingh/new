@@ -13,6 +13,8 @@ from components.timeline import render as timeline
 from components.runner import render as runner
 from components.state import initialize
 from components.document_cards import render as documents
+from components.cross_match import render as cross_match
+from components.decision_card import render as decision_card
 
 from pathlib import Path
 import sys
@@ -95,6 +97,42 @@ def main():
         st.session_state.case
 
     )
+
+    # ----------------------------------------
+    # Cross Document Verification
+    # ----------------------------------------
+
+    if st.session_state.case:
+
+        decision = st.session_state.case.get(
+            "decision"
+        )
+
+        if decision:
+
+            st.divider()
+
+            cross_match(
+                decision.get("cross_matches", [])
+            )
+
+    # ----------------------------------------
+    # Final Decision
+    # ----------------------------------------
+
+    if st.session_state.case:
+
+        decision = st.session_state.case.get(
+            "decision"
+        )
+
+        if decision:
+
+            st.divider()
+
+            decision_card(
+                decision
+            )
 
     st.divider()
 

@@ -42,4 +42,18 @@ class PassportValidator(BaseValidator):
 
         data["passport_number"] = passport
 
+        names = []
+
+        if data.get("given_names"):
+            names.append(data["given_names"])
+
+        if data.get("surname"):
+            names.append(data["surname"])
+
+        data["full_name"] = (
+            " ".join(names)
+            if names
+            else None
+        )
+
         return data

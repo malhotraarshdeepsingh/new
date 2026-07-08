@@ -50,6 +50,114 @@ class Orchestrator:
         logger.info("Orchestrator Ready")
         logger.info("=" * 70)
 
+    def _merge_documents(
+
+        self,
+
+        existing,
+
+        new,
+
+    ):
+
+        merged = existing.copy()
+
+        # --------------------------------------------------
+        # Merge extracted fields
+        # --------------------------------------------------
+
+        for field, value in new["fields"].items():
+
+            if value in [None, ""]:
+
+                continue
+
+            if merged["fields"].get(field) in [
+
+                None,
+
+                "",
+
+            ]:
+
+                merged["fields"][field] = value
+
+        # --------------------------------------------------
+        # Merge OCR
+        # --------------------------------------------------
+
+        merged["ocr"]["raw_text"] += (
+
+            "\n\n"
+
+            + new["ocr"]["raw_text"]
+
+        )
+
+        merged["ocr"]["words"] += new["ocr"]["words"]
+
+        merged["ocr"]["lines"] += new["ocr"]["lines"]
+
+        # --------------------------------------------------
+        # Keep every image
+        # --------------------------------------------------
+
+        if "pages" not in merged:
+
+            merged["pages"] = [
+
+                {
+
+                    "image_path": existing["image_path"],
+
+                    "processed_image": existing["processed_image"],
+
+                }
+
+            ]
+
+        merged["pages"].append(
+
+            {
+
+                "image_path": new["image_path"],
+
+                "processed_image": new["processed_image"],
+
+            }
+
+        )
+
+        # --------------------------------------------------
+        # Update confidence
+        # --------------------------------------------------
+
+        merged["ocr"]["average_confidence"] = round(
+
+            (
+
+                existing["ocr"]["average_confidence"]
+
+                + new["ocr"]["average_confidence"]
+
+            )
+
+            / 2,
+
+            4,
+
+        )
+
+        merged["quality"]["score"] = max(
+
+            existing["quality"]["score"],
+
+            new["quality"]["score"],
+
+        )
+
+        return merged
+
     def _create_case(
         self,
         workflow,
@@ -491,11 +599,23 @@ class Orchestrator:
 
                 if document_type in case["documents"]:
 
-                    logger.warning(
+                    logger.info(
 
-                        f"{document_type} already exists. "
+                        f"Merging with existing "
 
-                        "Overwriting previous document."
+                        f"{document_type} document."
+
+                    )
+
+                    case["documents"][document_type] = (
+
+                        self._merge_documents(
+
+                            case["documents"][document_type],
+
+                            document,
+
+                        )
 
                     )
 
@@ -558,6 +678,12 @@ class Orchestrator:
         )
 
         case["decision"] = decision.model_dump()
+
+        print("=" * 80)
+        print(case["decision"])
+        print(type(case["decision"]["confidence"]))
+        print(case["decision"]["confidence"])
+        print("=" * 80)
 
         logger.info(
             f"Status : {decision.status.name}"
