@@ -90,6 +90,30 @@ def render(document):
         expanded=False,
 
     ):
+        pages = document.get("pages", [])
+
+        page_count = len(pages)
+
+        merged = page_count > 1
+
+        fields = document.get("fields", {})
+
+        filled = sum(
+            value not in [None, ""]
+            for value in fields.values()
+        )
+
+        total = len(fields)
+
+        avg_quality = round(
+            sum(
+                page["quality"]["processed"]["score"]
+                for page in pages
+            ) / max(page_count, 1),
+            1,
+        )
+        
+        st.divider()
 
         # --------------------------------------------------
         # Document Summary
@@ -125,7 +149,7 @@ def render(document):
 
             avg_quality = "--"
 
-        metric1, metric2, metric3, metric4 = st.columns(4)
+        metric1, metric2, metric3, metric4, metric5, metric6 = st.columns(6)
 
         metric1.metric(
 
@@ -156,6 +180,19 @@ def render(document):
             "Status",
 
             status,
+
+        )
+
+        metric5.metric(
+            "Merged",
+            "Yes" if merged else "No",
+        )
+
+        metric6.metric(
+
+            "Fields",
+
+            f"{filled}/{total}",
 
         )
 

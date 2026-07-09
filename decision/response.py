@@ -31,8 +31,8 @@ class CrossDocumentMatch(BaseModel):
 
     score: float
 
-    matched_fields: dict[str, float] = Field(
-        default_factory=dict
+    matched_fields: list[dict] = Field(
+        default_factory=list
     )
 
 

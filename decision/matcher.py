@@ -201,39 +201,47 @@ class Matcher:
 
             doc2 = lookup[pair[1]]
 
-            field_scores = {}
+            field_scores = []
 
             scores = []
 
             for field1, field2 in fields:
 
+                value1 = doc1["fields"].get(field1)
+
+                value2 = doc2["fields"].get(field2)
+
                 score = self.similarity(
 
                     field1,
 
-                    doc1["fields"].get(field1),
+                    value1,
 
-                    doc2["fields"].get(field2),
-
-                )
-
-                field_scores[
-
-                    f"{field1} ↔ {field2}"
-
-                ] = round(
-
-                    score,
-
-                    2,
+                    value2,
 
                 )
 
-                scores.append(
+                field_scores.append(
 
-                    score
+                    {
+
+                        "field": field1,
+
+                        "left_label": field1,
+
+                        "right_label": field2,
+
+                        "left_value": value1,
+
+                        "right_value": value2,
+
+                        "score": round(score, 2),
+
+                    }
 
                 )
+
+                scores.append(score)
 
             overall = (
 

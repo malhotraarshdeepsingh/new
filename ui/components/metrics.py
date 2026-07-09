@@ -3,65 +3,97 @@ import streamlit as st
 
 def render(case=None):
 
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
 
     if case is None:
 
-        docs = 0
+        documents = 0
+
+        pages = 0
 
         confidence = "--"
 
-        risk = "--"
-
         decision = "READY"
+
+        processing_time = "--"
+
+        workflow = "--"
 
     else:
 
-        docs = len(
+        documents = len(
+            case.get(
+                "documents",
+                {},
+            )
+        )
 
-            case["documents"]
+        pages = sum(
+
+            len(
+
+                document.get(
+                    "pages",
+                    [],
+                )
+
+            )
+
+            for document in case.get(
+                "documents",
+                {},
+            ).values()
 
         )
 
-        confidence = case["decision"].get(
-
+        confidence = case.get(
+            "decision",
+            {},
+        ).get(
             "confidence",
-
             "--",
-
         )
 
-        risk = case["decision"].get(
+        if confidence != "--":
 
-            "risk",
+            confidence = f"{confidence:.2f}%"
 
+        decision = case.get(
+            "status",
             "--",
+        ).replace(
+            "_",
+            " ",
+        ).title()
 
-        )
+        processing_time = f"{case.get('metadata', {}).get('processing_time', '--')} s"
 
-        decision = case["status"]
+        workflow = case.get(
+            "workflow",
+            "--",
+        ).upper()
 
     c1.metric(
 
         "Documents",
 
-        docs,
+        documents,
 
     )
 
     c2.metric(
 
-        "Confidence",
+        "Pages",
 
-        confidence,
+        pages,
 
     )
 
     c3.metric(
 
-        "Risk",
+        "Confidence",
 
-        risk,
+        confidence,
 
     )
 
@@ -70,6 +102,22 @@ def render(case=None):
         "Decision",
 
         decision,
+
+    )
+
+    c5.metric(
+
+        "Processing",
+
+        processing_time,
+
+    )
+
+    c6.metric(
+
+        "Workflow",
+
+        workflow,
 
     )
 

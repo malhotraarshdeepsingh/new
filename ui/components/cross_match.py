@@ -87,38 +87,50 @@ def render(matches):
 
             )
 
-            st.markdown("### Compared Fields")
+            rows = []
 
-            if fields:
+            for item in fields:
 
-                for field, value in fields.items():
+                value1 = item["left_value"] or "—"
 
-                    if value >= 95:
+                value2 = item["right_value"] or "—"
 
-                        icon = "🟢"
+                field_score = item["score"]
 
-                    elif value >= 85:
+                if value1 == "—" or value2 == "—":
 
-                        icon = "🟡"
+                    result = "⚪ Missing"
 
-                    else:
+                elif field_score >= 95:
 
-                        icon = "🔴"
+                    result = "🟢 Match"
 
-                    st.write(
+                elif field_score >= 85:
 
-                        f"{icon} "
+                    result = "🟡 Similar"
 
-                        f"**{field.replace('_',' ').title()}**"
+                else:
 
-                        f" : {value:.1f}%"
+                    result = "🔴 Mismatch"
 
-                    )
+                rows.append(
 
-            else:
+                    {
 
-                st.info(
+                        "Field": item["field"]
 
-                    "No common fields found."
+                        .replace("_", " ")
+
+                        .title(),
+
+                        document_1.replace("_", " ").title(): value1,
+
+                        document_2.replace("_", " ").title(): value2,
+
+                        "Result": result,
+
+                    }
 
                 )
+
+            st.table(rows)
