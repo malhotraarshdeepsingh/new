@@ -16,7 +16,6 @@ MATCH_RULES = {
         ("name", "full_name"),
         ("date_of_birth", "date_of_birth"),
         ("gender", "gender"),
-        ("address", "address"),
     ],
 
     ("pan", "driving_licence"): [
@@ -48,7 +47,6 @@ MATCH_RULES = {
         ("name", "full_name"),
         ("date_of_birth", "date_of_birth"),
         ("gender", "gender"),
-        ("address", "address"),
     ],
 
     ("aadhaar", "driving_licence"): [
@@ -75,7 +73,6 @@ MATCH_RULES = {
     ("passport", "driving_licence"): [
         ("full_name", "name"),
         ("date_of_birth", "date_of_birth"),
-        ("address", "address"),
         ("father_name", "father_name"),
     ],
 
@@ -83,7 +80,6 @@ MATCH_RULES = {
         ("full_name", "name"),
         ("father_name", "father_name"),
         ("date_of_birth", "date_of_birth"),
-        ("address", "address"),
     ],
 
     ("driving_licence", "voter_id"): [
@@ -125,6 +121,14 @@ MATCH_RULES = {
         ("state", "state"),
     ],
 
+    ("gst_certificate", "bank_statement"): [
+        ("legal_name", "account_holder_name"),
+    ],
+
+    ("gst_certificate", "passbook"): [
+        ("legal_name", "account_holder_name"),
+    ],
+
     ("gst_certificate", "shop_establishment"): [
         ("trade_name", "establishment_name"),
         ("address", "address"),
@@ -152,12 +156,10 @@ MATCH_RULES = {
 
     ("partnership", "business_pan"): [
         ("firm_name", "entity_name"),
-        ("business_nature", "entity_type")
     ],
 
     ("partnership", "cin_certificate"): [
         ("firm_name", "company_name"),
-        ("business_nature", "company_type")
     ]
 
 }
