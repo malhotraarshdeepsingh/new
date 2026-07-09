@@ -1,0 +1,540 @@
+{
+    "file": "tmpxmbvhcad.jpg",
+    "language": "en",
+    "raw_text": "Government of India\n3ITER\nAadhaar no.issued:13/12/2015\nArshdeep Singh Malhotra\nDate of Birth/DOB:08/01/2007\nMale/MALE\n3\nAadhaar is proof of identity,not of citizenship\nor date of birth.It should be used with verification (online\nauthentication,or scanning of QR code/offline XML).\n596480367108\nART",
+    "average_confidence": 0.8737,
+    "lines": [
+        {
+            "text": "Government of India",
+            "confidence": 0.9661,
+            "box": [
+                [
+                    489,
+                    262
+                ],
+                [
+                    812,
+                    271
+                ],
+                [
+                    811,
+                    300
+                ],
+                [
+                    488,
+                    291
+                ]
+            ]
+        },
+        {
+            "text": "3ITER",
+            "confidence": 0.8421,
+            "box": [
+                [
+                    1136,
+                    279
+                ],
+                [
+                    1215,
+                    283
+                ],
+                [
+                    1214,
+                    304
+                ],
+                [
+                    1135,
+                    300
+                ]
+            ]
+        },
+        {
+            "text": "Aadhaar no.issued:13/12/2015",
+            "confidence": 0.9086,
+            "box": [
+                [
+                    255,
+                    331
+                ],
+                [
+                    283,
+                    330
+                ],
+                [
+                    290,
+                    681
+                ],
+                [
+                    262,
+                    682
+                ]
+            ]
+        },
+        {
+            "text": "Arshdeep Singh Malhotra",
+            "confidence": 0.946,
+            "box": [
+                [
+                    574,
+                    344
+                ],
+                [
+                    909,
+                    351
+                ],
+                [
+                    908,
+                    380
+                ],
+                [
+                    573,
+                    373
+                ]
+            ]
+        },
+        {
+            "text": "Date of Birth/DOB:08/01/2007",
+            "confidence": 0.9409,
+            "box": [
+                [
+                    575,
+                    380
+                ],
+                [
+                    968,
+                    384
+                ],
+                [
+                    968,
+                    413
+                ],
+                [
+                    575,
+                    409
+                ]
+            ]
+        },
+        {
+            "text": "Male/MALE",
+            "confidence": 0.9824,
+            "box": [
+                [
+                    575,
+                    412
+                ],
+                [
+                    740,
+                    416
+                ],
+                [
+                    740,
+                    445
+                ],
+                [
+                    575,
+                    441
+                ]
+            ]
+        },
+        {
+            "text": "3",
+            "confidence": 0.5084,
+            "box": [
+                [
+                    597,
+                    508
+                ],
+                [
+                    1207,
+                    508
+                ],
+                [
+                    1207,
+                    537
+                ],
+                [
+                    597,
+                    537
+                ]
+            ]
+        },
+        {
+            "text": "Aadhaar is proof of identity,not of citizenship",
+            "confidence": 0.96,
+            "box": [
+                [
+                    597,
+                    585
+                ],
+                [
+                    1122,
+                    579
+                ],
+                [
+                    1122,
+                    607
+                ],
+                [
+                    597,
+                    612
+                ]
+            ]
+        },
+        {
+            "text": "or date of birth.It should be used with verification (online",
+            "confidence": 0.9448,
+            "box": [
+                [
+                    598,
+                    619
+                ],
+                [
+                    1238,
+                    610
+                ],
+                [
+                    1238,
+                    634
+                ],
+                [
+                    599,
+                    643
+                ]
+            ]
+        },
+        {
+            "text": "authentication,or scanning of QR code/offline XML).",
+            "confidence": 0.9463,
+            "box": [
+                [
+                    595,
+                    650
+                ],
+                [
+                    1191,
+                    641
+                ],
+                [
+                    1192,
+                    670
+                ],
+                [
+                    595,
+                    679
+                ]
+            ]
+        },
+        {
+            "text": "596480367108",
+            "confidence": 0.9973,
+            "box": [
+                [
+                    566,
+                    786
+                ],
+                [
+                    921,
+                    773
+                ],
+                [
+                    922,
+                    814
+                ],
+                [
+                    568,
+                    827
+                ]
+            ]
+        },
+        {
+            "text": "ART",
+            "confidence": 0.5417,
+            "box": [
+                [
+                    438,
+                    851
+                ],
+                [
+                    573,
+                    851
+                ],
+                [
+                    573,
+                    880
+                ],
+                [
+                    438,
+                    880
+                ]
+            ]
+        }
+    ],
+    "words": [
+        {
+            "text": "Government of India",
+            "confidence": 0.9661,
+            "box": [
+                [
+                    489,
+                    262
+                ],
+                [
+                    812,
+                    271
+                ],
+                [
+                    811,
+                    300
+                ],
+                [
+                    488,
+                    291
+                ]
+            ]
+        },
+        {
+            "text": "3ITER",
+            "confidence": 0.8421,
+            "box": [
+                [
+                    1136,
+                    279
+                ],
+                [
+                    1215,
+                    283
+                ],
+                [
+                    1214,
+                    304
+                ],
+                [
+                    1135,
+                    300
+                ]
+            ]
+        },
+        {
+            "text": "Aadhaar no.issued:13/12/2015",
+            "confidence": 0.9086,
+            "box": [
+                [
+                    255,
+                    331
+                ],
+                [
+                    283,
+                    330
+                ],
+                [
+                    290,
+                    681
+                ],
+                [
+                    262,
+                    682
+                ]
+            ]
+        },
+        {
+            "text": "Arshdeep Singh Malhotra",
+            "confidence": 0.946,
+            "box": [
+                [
+                    574,
+                    344
+                ],
+                [
+                    909,
+                    351
+                ],
+                [
+                    908,
+                    380
+                ],
+                [
+                    573,
+                    373
+                ]
+            ]
+        },
+        {
+            "text": "Date of Birth/DOB:08/01/2007",
+            "confidence": 0.9409,
+            "box": [
+                [
+                    575,
+                    380
+                ],
+                [
+                    968,
+                    384
+                ],
+                [
+                    968,
+                    413
+                ],
+                [
+                    575,
+                    409
+                ]
+            ]
+        },
+        {
+            "text": "Male/MALE",
+            "confidence": 0.9824,
+            "box": [
+                [
+                    575,
+                    412
+                ],
+                [
+                    740,
+                    416
+                ],
+                [
+                    740,
+                    445
+                ],
+                [
+                    575,
+                    441
+                ]
+            ]
+        },
+        {
+            "text": "3",
+            "confidence": 0.5084,
+            "box": [
+                [
+                    597,
+                    508
+                ],
+                [
+                    1207,
+                    508
+                ],
+                [
+                    1207,
+                    537
+                ],
+                [
+                    597,
+                    537
+                ]
+            ]
+        },
+        {
+            "text": "Aadhaar is proof of identity,not of citizenship",
+            "confidence": 0.96,
+            "box": [
+                [
+                    597,
+                    585
+                ],
+                [
+                    1122,
+                    579
+                ],
+                [
+                    1122,
+                    607
+                ],
+                [
+                    597,
+                    612
+                ]
+            ]
+        },
+        {
+            "text": "or date of birth.It should be used with verification (online",
+            "confidence": 0.9448,
+            "box": [
+                [
+                    598,
+                    619
+                ],
+                [
+                    1238,
+                    610
+                ],
+                [
+                    1238,
+                    634
+                ],
+                [
+                    599,
+                    643
+                ]
+            ]
+        },
+        {
+            "text": "authentication,or scanning of QR code/offline XML).",
+            "confidence": 0.9463,
+            "box": [
+                [
+                    595,
+                    650
+                ],
+                [
+                    1191,
+                    641
+                ],
+                [
+                    1192,
+                    670
+                ],
+                [
+                    595,
+                    679
+                ]
+            ]
+        },
+        {
+            "text": "596480367108",
+            "confidence": 0.9973,
+            "box": [
+                [
+                    566,
+                    786
+                ],
+                [
+                    921,
+                    773
+                ],
+                [
+                    922,
+                    814
+                ],
+                [
+                    568,
+                    827
+                ]
+            ]
+        },
+        {
+            "text": "ART",
+            "confidence": 0.5417,
+            "box": [
+                [
+                    438,
+                    851
+                ],
+                [
+                    573,
+                    851
+                ],
+                [
+                    573,
+                    880
+                ],
+                [
+                    438,
+                    880
+                ]
+            ]
+        }
+    ],
+    "json_path": null,
+    "visualization_path": null
+}

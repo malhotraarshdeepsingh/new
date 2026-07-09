@@ -8,6 +8,11 @@ from components.extraction_card import render as extraction_card
 
 def render(document):
 
+    print("=" * 80)
+    print("UI DOCUMENT")
+    print(document["fields"])
+    print("=" * 80)
+
     document_type = document.get(
 
         "document_type",

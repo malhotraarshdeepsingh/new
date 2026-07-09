@@ -80,8 +80,8 @@ OUTPUT FORMAT
 
 {
     "name": null,
-    "father_name": null,
-    "gemder":null,
+    "date_of_birth": null,
+    "gender":null,
     "address": null,
     "aadhaar_number": null
 }

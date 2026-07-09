@@ -61,6 +61,7 @@ MATCH_RULES = {
 
     ("aadhaar", "passbook"): [
         ("name", "account_holder_name"),
+        ("address", "address"),
     ],
 
     ("gst_certificate", "business_pan"): [

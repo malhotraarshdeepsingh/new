@@ -59,6 +59,16 @@ class Orchestrator:
         new,
 
     ):
+        
+        print("=" * 80)
+        print("EXISTING")
+        print(existing["fields"])
+
+        print()
+
+        print("NEW")
+        print(new["fields"])
+        print("=" * 80)
 
         merged = existing.copy()
 
@@ -68,93 +78,118 @@ class Orchestrator:
 
         for field, value in new["fields"].items():
 
-            if value in [None, ""]:
+            current = merged["fields"].get(field)
 
+            if value in [None, ""]:
                 continue
 
-            if merged["fields"].get(field) in [
-
-                None,
-
-                "",
-
-            ]:
+            if current in [None, ""]:
 
                 merged["fields"][field] = value
 
-        # --------------------------------------------------
-        # Merge OCR
-        # --------------------------------------------------
+            elif (
+                isinstance(current, str)
+                and isinstance(value, str)
+                and len(value.strip()) > len(current.strip())
+            ):
 
-        merged["ocr"]["raw_text"] += (
+                logger.info(
+                    f"Updating field '{field}' "
+                    f"'{current}' -> '{value}'"
+                )
 
-            "\n\n"
+                merged["fields"][field] = value
 
-            + new["ocr"]["raw_text"]
+            texts = [
 
-        )
+                merged["ocr"].get("raw_text"),
 
-        merged["ocr"]["words"] += new["ocr"]["words"]
-
-        merged["ocr"]["lines"] += new["ocr"]["lines"]
-
-        # --------------------------------------------------
-        # Keep every image
-        # --------------------------------------------------
-
-        if "pages" not in merged:
-
-            merged["pages"] = [
-
-                {
-
-                    "image_path": existing["image_path"],
-
-                    "processed_image": existing["processed_image"],
-
-                }
+                new["ocr"].get("raw_text"),
 
             ]
 
-        merged["pages"].append(
+            merged["ocr"]["raw_text"] = "\n\n".join(
 
-            {
+                text
 
-                "image_path": new["image_path"],
+                for text in texts
 
-                "processed_image": new["processed_image"],
-
-            }
-
-        )
-
-        # --------------------------------------------------
-        # Update confidence
-        # --------------------------------------------------
-
-        merged["ocr"]["average_confidence"] = round(
-
-            (
-
-                existing["ocr"]["average_confidence"]
-
-                + new["ocr"]["average_confidence"]
+                if text
 
             )
 
-            / 2,
+            # --------------------------------------------------
+            # Merge OCR Debug Information
+            # --------------------------------------------------
 
-            4,
+            merged["ocr"]["debug"]["words"].extend(
 
-        )
+                new["ocr"]["debug"]["words"]
 
-        merged["quality"]["score"] = max(
+            )
 
-            existing["quality"]["score"],
+            merged["ocr"]["debug"]["lines"].extend(
 
-            new["quality"]["score"],
+                new["ocr"]["debug"]["lines"]
 
-        )
+            )
+
+            merged["ocr"]["words"] = len(
+
+                merged["ocr"]["debug"]["words"]
+
+            )
+
+            merged["ocr"]["lines"] = len(
+
+                merged["ocr"]["debug"]["lines"]
+
+            )
+
+            # --------------------------------------------------
+            # Weighted OCR Confidence
+            # --------------------------------------------------
+
+            old_words = max(
+
+                existing["ocr"]["words"],
+
+                1,
+
+            )
+
+            new_words = max(
+
+                new["ocr"]["words"],
+
+                1,
+
+            )
+
+            merged["ocr"]["average_confidence"] = round(
+
+                (
+
+                    existing["ocr"]["average_confidence"] * old_words
+
+                    +
+
+                    new["ocr"]["average_confidence"] * new_words
+
+                )
+
+                /
+
+                (old_words + new_words),
+
+                4,
+
+            )
+
+        print("=" * 80)
+        print("MERGED")
+        print(merged["fields"])
+        print("=" * 80)
 
         return merged
 
@@ -599,6 +634,10 @@ class Orchestrator:
 
                 if document_type in case["documents"]:
 
+                    print("=" * 70)
+                    print("MERGING", document_type)
+                    print("=" * 70)
+
                     logger.info(
 
                         f"Merging with existing "
@@ -619,11 +658,18 @@ class Orchestrator:
 
                     )
 
-                case["documents"][
+                    print("=" * 80)
+                    print("STORED AFTER MERGE")
+                    print(case["documents"][document_type]["fields"])
+                    print("=" * 80)
 
-                    document_type
+                else:
 
-                ] = document
+                    case["documents"][
+
+                        document_type
+
+                    ] = document
 
                 case["metadata"][
 
