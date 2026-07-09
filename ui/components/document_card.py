@@ -4,6 +4,7 @@ from components.field_table import render as field_table
 from components.quality_card import render as quality_card
 from components.ocr_card import render as ocr_card
 from components.extraction_card import render as extraction_card
+from components.page_quality_card import render as page_quality_card
 
 
 def render(document):
@@ -90,23 +91,55 @@ def render(document):
 
     ):
 
+        # --------------------------------------------------
+        # Document Summary
+        # --------------------------------------------------
+
+        pages = document.get(
+
+            "pages",
+
+            [],
+
+        )
+
+        if pages:
+
+            avg_quality = round(
+
+                sum(
+
+                    page["quality"]["processed"]["score"]
+
+                    for page in pages
+
+                )
+
+                / len(pages),
+
+                1,
+
+            )
+
+        else:
+
+            avg_quality = "--"
+
         metric1, metric2, metric3, metric4 = st.columns(4)
 
         metric1.metric(
 
-            "Quality",
+            "Avg Quality",
 
-            f"{processed_quality.get('score','--')}",
-
-            f"{improvement:+.1f} pts",
+            avg_quality,
 
         )
 
         metric2.metric(
 
-            "Classifier",
+            "Pages",
 
-            f"{round(classification.get('confidence',0)*100,1)}%",
+            len(pages),
 
         )
 
@@ -128,51 +161,121 @@ def render(document):
 
         st.divider()
 
-        left, right = st.columns(2)
+        st.markdown("### Document Pages")
 
-        with left:
+        pages = document.get(
 
-            st.markdown(
+            "pages",
 
-                "### Original Image"
+            [],
 
-            )
+        )
 
-            if document.get(
+        if not pages:
 
-                "image_path"
+            pages = [
 
-            ):
+                {
 
-                st.image(
+                    "image_path": document["image_path"],
 
-                    document["image_path"],
+                    "processed_image": document["processed_image"],
 
-                    use_container_width=True,
+                }
+
+            ]
+
+        tabs = st.tabs(
+
+            [
+
+                f"Page {i+1}"
+
+                for i in range(len(pages))
+
+            ]
+
+        )
+
+        for tab, page in zip(
+
+            tabs,
+
+            pages,
+
+        ):
+
+            with tab:
+
+                quality = page["quality"]["processed"]
+
+                ocr = page["ocr"]
+
+                c1, c2, c3 = st.columns(3)
+
+                c1.metric(
+
+                    "Quality",
+
+                    f"{quality['score']:.1f}"
 
                 )
 
-        with right:
+                c2.metric(
 
-            st.markdown(
+                    "OCR",
 
-                "### Processed Image"
-
-            )
-
-            if document.get(
-
-                "processed_image"
-
-            ):
-
-                st.image(
-
-                    document["processed_image"],
-
-                    use_container_width=True,
+                    f"{ocr['confidence']*100:.1f}%"
 
                 )
+
+                c3.metric(
+
+                    "Words",
+
+                    ocr["words"]
+
+                )
+
+                left, right = st.columns(2)
+
+                with left:
+
+                    st.markdown("#### Original")
+
+                    st.image(
+
+                        page["image_path"],
+
+                        use_container_width=True,
+
+                    )
+
+                with right:
+
+                    st.markdown("#### Processed")
+
+                    st.image(
+
+                        page["processed_image"],
+
+                        use_container_width=True,
+
+                    )
+
+                page_quality_card(
+                    page["quality"]
+                )
+
+                with st.expander("OCR Text"):
+
+                    st.text(
+
+                        page["ocr"]["text"]
+
+                    )
+
+                    
 
         st.divider()
 
@@ -187,11 +290,3 @@ def render(document):
         )
 
         st.divider()
-
-        quality_card(
-            quality
-        )
-
-        ocr_card(
-            ocr
-        )

@@ -76,115 +76,96 @@ class Orchestrator:
         # Merge extracted fields
         # --------------------------------------------------
 
-        for field, value in new["fields"].items():
+        
 
-            current = merged["fields"].get(field)
+        # --------------------------------------------------
+        # Merge OCR text with page separators
+        # --------------------------------------------------
 
-            if value in [None, ""]:
-                continue
 
-            if current in [None, ""]:
+        merged["pages"].extend(
+            new["pages"]
+        )
 
-                merged["fields"][field] = value
+        page_number = len(merged["pages"]) + 1
 
-            elif (
-                isinstance(current, str)
-                and isinstance(value, str)
-                and len(value.strip()) > len(current.strip())
-            ):
+        merged["ocr"]["raw_text"] += (
 
-                logger.info(
-                    f"Updating field '{field}' "
-                    f"'{current}' -> '{value}'"
-                )
+            f"\n\n"
 
-                merged["fields"][field] = value
+            f"{'=' * 20} PAGE {page_number} {'=' * 20}\n\n"
 
-            texts = [
+            f"{new['ocr']['raw_text']}"
 
-                merged["ocr"].get("raw_text"),
+        )
 
-                new["ocr"].get("raw_text"),
+        # --------------------------------------------------
+        # Merge OCR Debug Information
+        # --------------------------------------------------
 
-            ]
+        merged["ocr"]["debug"]["words"].extend(
 
-            merged["ocr"]["raw_text"] = "\n\n".join(
+            new["ocr"]["debug"]["words"]
 
-                text
+        )
 
-                for text in texts
+        merged["ocr"]["debug"]["lines"].extend(
 
-                if text
+            new["ocr"]["debug"]["lines"]
 
-            )
+        )
 
-            # --------------------------------------------------
-            # Merge OCR Debug Information
-            # --------------------------------------------------
+        merged["ocr"]["words"] = len(
 
-            merged["ocr"]["debug"]["words"].extend(
+            merged["ocr"]["debug"]["words"]
 
-                new["ocr"]["debug"]["words"]
+        )
 
-            )
+        merged["ocr"]["lines"] = len(
 
-            merged["ocr"]["debug"]["lines"].extend(
+            merged["ocr"]["debug"]["lines"]
 
-                new["ocr"]["debug"]["lines"]
+        )
 
-            )
+        # --------------------------------------------------
+        # Weighted OCR Confidence
+        # --------------------------------------------------
 
-            merged["ocr"]["words"] = len(
+        old_words = max(
 
-                merged["ocr"]["debug"]["words"]
+            existing["ocr"]["words"],
 
-            )
+            1,
 
-            merged["ocr"]["lines"] = len(
+        )
 
-                merged["ocr"]["debug"]["lines"]
+        new_words = max(
 
-            )
+            new["ocr"]["words"],
 
-            # --------------------------------------------------
-            # Weighted OCR Confidence
-            # --------------------------------------------------
+            1,
 
-            old_words = max(
+        )
 
-                existing["ocr"]["words"],
+        merged["ocr"]["average_confidence"] = round(
 
-                1,
+            (
 
-            )
+                existing["ocr"]["average_confidence"] * old_words
 
-            new_words = max(
+                +
 
-                new["ocr"]["words"],
-
-                1,
+                new["ocr"]["average_confidence"] * new_words
 
             )
 
-            merged["ocr"]["average_confidence"] = round(
+            /
 
-                (
+            (old_words + new_words),
 
-                    existing["ocr"]["average_confidence"] * old_words
+            4,
 
-                    +
-
-                    new["ocr"]["average_confidence"] * new_words
-
-                )
-
-                /
-
-                (old_words + new_words),
-
-                4,
-
-            )
+        )
 
         print("=" * 80)
         print("MERGED")
@@ -468,44 +449,6 @@ class Orchestrator:
             )
 
             # =====================================================
-            # Extraction
-            # =====================================================
-            logger.info("")
-            logger.info("[STEP 5] Data Extraction")
-
-            extractor_result = self.extractor.extract(
-                document_type=classification["document_type"],
-                ocr_text=ocr_result["raw_text"],
-            )
-
-            if extractor_result["success"]:
-                
-                logger.info(
-                    "Data Extraction Successful"
-                )
-
-                logger.info(
-                    f"Extracted Results : "
-                    f"{len(extractor_result)}"
-                )
-
-                logger.info(
-                    f"Time: {extractor_result['time_taken']}"
-                )
-
-            else:
-
-                logger.error(
-                    "Data Extraction Failed"
-                )
-
-                logger.error(
-                    f"Error: {extractor_result['error']}"
-                )
-
-
-
-            # =====================================================
             # Build Document Object
             # =====================================================
 
@@ -523,26 +466,40 @@ class Orchestrator:
 
                 "processed_image": processed_path,
 
+                "pages":[{
+
+                    "image_path": image_path,
+
+                    "processed_image": processed_path,
+
+                    "quality": {
+                        "original": quality,
+                        "processed": processed_quality,
+                        "improvement": round(
+                            processed_quality["score"] - quality["score"],
+                            2,
+                        ),
+                    },
+
+                    "ocr_confidence": ocr_result["average_confidence"],
+
+                    "ocr": {
+
+                        "text": ocr_result["raw_text"],
+
+                        "confidence": ocr_result["average_confidence"],
+
+                        "words": len(ocr_result["words"]),
+
+                        "lines": len(ocr_result["lines"]),
+
+                    },
+
+                }],
+
                 "document_type": classification[
                     "document_type"
                 ],
-
-                "quality": {
-
-                    "original": quality,
-
-                    "processed": processed_quality,
-
-                    "improvement": round(
-
-                        processed_quality["score"]
-                        - quality["score"],
-
-                        2,
-
-                    ),
-
-                },
 
                 "preprocessing": {
 
@@ -573,11 +530,11 @@ class Orchestrator:
                     }
                 },
 
-                "fields": extractor_result["result"],
+                "fields": {},
                 "extraction": {
-                    "model": extractor_result["model"],
-                    "time_taken": extractor_result["time_taken"],
-                    "success": extractor_result["success"],
+                    "model": None,
+                    "time_taken": None,
+                    "success": None,
                 },
                 "validation": None,
                 "status": "success",
@@ -753,6 +710,48 @@ class Orchestrator:
         documents = list(
             case["documents"].values()
         )
+
+        logger.info("")
+        logger.info("=" * 70)
+        logger.info("Running Extraction")
+        logger.info("=" * 70)
+
+        for document in documents:
+
+            logger.info(
+                f"Extracting {document['document_type']}"
+            )
+
+            extractor_result = self.extractor.extract(
+
+                document_type=document["document_type"],
+
+                ocr_text=document["ocr"]["raw_text"],
+
+            )
+
+            document["fields"] = extractor_result.get(
+                "result",
+                {},
+            )
+
+            document["extraction"] = {
+
+                "success": extractor_result["success"],
+
+                "model": extractor_result["model"],
+
+                "time_taken": extractor_result["time_taken"],
+
+            }
+
+            if extractor_result["success"]:
+
+                logger.info("Extraction Successful")
+
+            else:
+
+                logger.warning("Extraction Failed")
 
         decision = self.decision_engine.evaluate(
 

@@ -29,68 +29,135 @@ class QualityChecker:
 
         for document in documents:
 
-            quality = document.get(
+            pages = document.get(
 
-                "quality",
+                "pages",
 
-                {},
-
-            ).get(
-                "processed",
-                {},
-            )
-
-            score = quality.get(
-
-                "score",
-
-                1.0,
+                [],
 
             )
 
-            score = float(score) / 100
+            if not pages:
 
-            if score < self.threshold:
+                continue
 
-                passed = False
+            for index, page in enumerate(
 
-                issues.append(
+                pages,
 
-                    Issue(
+                start=1,
 
-                        code="LOW_QUALITY",
+            ):
 
-                        message=f"{document['document_type']} has poor image quality.",
+                quality = page.get(
 
-                        severity="error",
+                    "quality",
+
+                    {},
+
+                ).get(
+
+                    "processed",
+
+                    {},
+
+                )
+
+                score = float(
+
+                    quality.get(
+
+                        "score",
+
+                        100,
 
                     )
 
-                )
+                ) / 100
 
-            if quality["blur"]["blurry"]:
+                if score < self.threshold:
 
-                warnings.append(
+                    passed = False
 
-                    f"{document['document_type']}: Blur detected."
+                    issues.append(
 
-                )
+                        Issue(
 
-            if quality["glare"]["present"]:
+                            code="LOW_QUALITY",
 
-                warnings.append(
+                            message=(
+                                f"{document['document_type']} "
+                                f"(Page {index}) has poor image quality."
+                            ),
 
-                    f"{document['document_type']}: Glare detected."
+                            severity="error",
 
-                )
+                        )
 
-            if quality["skew"]["needs_correction"]:
+                    )
 
-                warnings.append(
+                if quality.get(
 
-                    f"{document['document_type']}: Excessive tilt."
+                    "blur",
 
-                )
+                    {},
+
+                ).get(
+
+                    "blurry",
+
+                    False,
+
+                ):
+
+                    warnings.append(
+
+                        f"{document['document_type']} "
+                        f"(Page {index}): Blur detected."
+
+                    )
+
+                if quality.get(
+
+                    "glare",
+
+                    {},
+
+                ).get(
+
+                    "present",
+
+                    False,
+
+                ):
+
+                    warnings.append(
+
+                        f"{document['document_type']} "
+                        f"(Page {index}): Glare detected."
+
+                    )
+
+                if quality.get(
+
+                    "skew",
+
+                    {},
+
+                ).get(
+
+                    "needs_correction",
+
+                    False,
+
+                ):
+
+                    warnings.append(
+
+                        f"{document['document_type']} "
+                        f"(Page {index}): Excessive tilt."
+
+                    )
 
         return {
 
