@@ -70,6 +70,12 @@ MATCH_RULES = {
         ("address", "address"),
     ],
 
+    ("aadhaar", "voter_id"): [
+        ("name", "name"),
+        ("date_of_birth", "date_of_birth"),
+        ("address", "address"),
+    ],
+
     ("passport", "driving_licence"): [
         ("full_name", "name"),
         ("date_of_birth", "date_of_birth"),
@@ -82,11 +88,56 @@ MATCH_RULES = {
         ("date_of_birth", "date_of_birth"),
     ],
 
+    ("passport", "utility_bill"): [
+        ("full_name", "name"),
+    ],
+
+    ("passport", "bank_statement"): [
+        ("full_name", "account_holder_name"),
+    ],
+
+    ("passport", "passbook"): [
+        ("full_name", "account_holder_name"),
+        ("father_name", "father_name")
+    ],
+
     ("driving_licence", "voter_id"): [
         ("name", "name"),
         ("father_name", "father_name"),
         ("date_of_birth", "date_of_birth"),
         ("address", "address"),
+    ],
+
+    ("driving_licence", "utility_bill"): [
+        ("name", "name"),
+        ("address", "address"),
+    ],
+
+    ("driving_licence", "bank_statement"): [
+        ("name", "account_holder_name"),
+        ("address", "address"),
+    ],
+
+    ("driving_licence", "passbook"): [
+        ("name", "account_holder_name"),
+        ("address", "address"),
+        ("father_name", "father_name")
+    ],
+
+    ("voter_id", "utility_bill"): [
+        ("name", "name"),
+        ("address", "address"),
+    ],
+
+    ("voter_id", "bank_statement"): [
+        ("name", "account_holder_name"),
+        ("address", "address"),
+    ],
+
+    ("voter_id", "passbook"): [
+        ("name", "account_holder_name"),
+        ("address", "address"),
+        ("father_name", "father_name")
     ],
 
     ("passbook", "bank_statement"): [
@@ -137,7 +188,6 @@ MATCH_RULES = {
 
     ("business_pan", "shop_establishment"): [
         ("entity_name", "establishment_name"),
-        ("entity_type", "business_type"),
     ],
 
     ("cin_certificate", "business_pan"): [
@@ -148,6 +198,10 @@ MATCH_RULES = {
     ("cin_certificate", "shop_establishment"): [
         ("company_name", "establishment_name"),
         ("state", "state"),
+    ],
+
+    ("shop_establishment", "partnership"): [
+        ("establishment_name", "firm_name"),
     ],
 
     ("partnership", "gst_certificate"): [
