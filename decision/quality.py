@@ -35,6 +35,9 @@ class QualityChecker:
 
                 {},
 
+            ).get(
+                "processed",
+                {},
             )
 
             score = quality.get(

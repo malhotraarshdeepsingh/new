@@ -390,6 +390,30 @@ class Orchestrator:
             print("=" * 70)
 
             # =====================================================
+            # Quality Analysis (Processed Image)
+            # =====================================================
+
+            logger.info("")
+            logger.info("[STEP 2.5] Processed Image Quality")
+
+            processed_quality = self.quality.analyze(
+                processed_path
+            )
+
+            logger.info(
+                f"Processed Score : {processed_quality['score']}"
+            )
+
+            logger.info(
+                f"Processed Grade : {processed_quality['quality']}"
+            )
+
+            logger.info(
+                f"Improvement : "
+                f"{processed_quality['score'] - quality['score']:+}"
+            )
+
+            # =====================================================
             # Classification
             # =====================================================
 
@@ -503,7 +527,22 @@ class Orchestrator:
                     "document_type"
                 ],
 
-                "quality": quality,
+                "quality": {
+
+                    "original": quality,
+
+                    "processed": processed_quality,
+
+                    "improvement": round(
+
+                        processed_quality["score"]
+                        - quality["score"],
+
+                        2,
+
+                    ),
+
+                },
 
                 "preprocessing": {
 

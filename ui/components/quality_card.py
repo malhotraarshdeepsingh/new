@@ -4,84 +4,158 @@ import streamlit as st
 def badge(label, passed):
 
     if passed:
+
         st.success(f"✓ {label}")
+
     else:
+
         st.error(f"✗ {label}")
 
 
 def render(quality):
 
-    st.subheader("📊 Quality Report")
+    original = quality["original"]
 
-    score = quality.get("score", 0)
-    grade = quality.get("quality", "Unknown")
+    processed = quality["processed"]
 
-    c1, c2 = st.columns(2)
+    improvement = quality.get(
+
+        "improvement",
+
+        0,
+
+    )
+
+    st.subheader("📊 Image Quality")
+
+    c1, c2, c3 = st.columns(3)
 
     c1.metric(
-        "Overall Score",
-        f"{score:.1f}",
-    )
 
-    color = {
-        "Excellent": "🟢",
-        "Good": "🟡",
-        "Fair": "🟠",
-        "Poor": "🔴",
-    }
+        "Original",
+
+        f"{original['score']:.1f}",
+
+    )
 
     c2.metric(
-        "Grade",
-        f"{color.get(grade,'⚪')} {grade}",
+
+        "Processed",
+
+        f"{processed['score']:.1f}",
+
+        f"{improvement:+.1f}",
+
     )
 
-    st.progress(score / 100)
+    c3.metric(
+
+        "Grade",
+
+        processed["quality"],
+
+    )
+
+    st.progress(
+
+        processed["score"] / 100
+
+    )
 
     st.markdown("---")
 
-    col1, col2 = st.columns(2)
+    left, right = st.columns(2)
 
-    with col1:
+    with left:
+
+        st.markdown("#### Original")
 
         badge(
+
             "Blur",
-            not quality["blur"]["blurry"],
+
+            not original["blur"]["blurry"],
+
         )
 
         badge(
+
             "Contrast",
-            not quality["contrast"]["low"],
+
+            not original["contrast"]["low"],
+
         )
 
         badge(
+
             "Brightness",
-            not quality["brightness"]["low"]
+
+            not original["brightness"]["low"]
+
             and
-            not quality["brightness"]["overexposed"],
-        )
 
-    with col2:
+            not original["brightness"]["overexposed"],
 
-        badge(
-            "Resolution",
-            quality["resolution"]["good"],
         )
 
         badge(
-            "Perspective",
-            not quality["perspective"]["correctable"],
-        )
 
-        badge(
             "Skew",
-            not quality["skew"]["needs_correction"],
+
+            not original["skew"]["needs_correction"],
+
         )
 
-    if quality["recommendations"]:
+    with right:
+
+        st.markdown("#### Processed")
+
+        badge(
+
+            "Blur",
+
+            not processed["blur"]["blurry"],
+
+        )
+
+        badge(
+
+            "Contrast",
+
+            not processed["contrast"]["low"],
+
+        )
+
+        badge(
+
+            "Brightness",
+
+            not processed["brightness"]["low"]
+
+            and
+
+            not processed["brightness"]["overexposed"],
+
+        )
+
+        badge(
+
+            "Skew",
+
+            not processed["skew"]["needs_correction"],
+
+        )
+
+    if processed["recommendations"]:
 
         st.markdown("---")
-        st.warning("Recommendations")
 
-        for item in quality["recommendations"]:
+        st.warning(
+
+            "Remaining Recommendations"
+
+        )
+
+        for item in processed["recommendations"]:
 
             st.write(f"• {item}")

@@ -43,6 +43,21 @@ def render(document):
 
     )
 
+    original_quality = quality.get(
+        "original",
+        {},
+    )
+
+    processed_quality = quality.get(
+        "processed",
+        {},
+    )
+
+    improvement = quality.get(
+        "improvement",
+        0,
+    )
+
     classification = document.get(
 
         "classification",
@@ -81,7 +96,9 @@ def render(document):
 
             "Quality",
 
-            f"{quality.get('score','--')}",
+            f"{processed_quality.get('score','--')}",
+
+            f"{improvement:+.1f} pts",
 
         )
 

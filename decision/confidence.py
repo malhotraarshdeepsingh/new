@@ -42,7 +42,7 @@ class ConfidenceCalculator:
 
         for document in documents:
 
-            quality.append(
+            processed_quality = (
 
                 document.get(
 
@@ -52,9 +52,21 @@ class ConfidenceCalculator:
 
                 ).get(
 
+                    "processed",
+
+                    {}
+
+                )
+
+            )
+
+            quality.append(
+
+                processed_quality.get(
+
                     "score",
 
-                    1,
+                    100,
 
                 ) / 100
 
