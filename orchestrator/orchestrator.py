@@ -265,6 +265,7 @@ class Orchestrator:
         image_path,
         index,
         total,
+        progress_callback=None,
     ):
 
         logger.info("-" * 70)
@@ -279,6 +280,8 @@ class Orchestrator:
 
         start = time.time()
 
+        timings = {}
+
         try:
 
             # =====================================================
@@ -288,8 +291,18 @@ class Orchestrator:
             logger.info("")
             logger.info("[STEP 1] Quality Analysis")
 
+            t = time.time()
+
             quality = self.quality.analyze(
                 image_path
+            )
+
+            timings["quality_analysis"] = round(
+
+                time.time() - t,
+
+                2,
+
             )
 
             logger.info(
@@ -314,6 +327,12 @@ class Orchestrator:
                         f"  • {recommendation}"
                     )
 
+            if progress_callback:
+                
+                progress_callback(
+                    0
+                )
+
             # =====================================================
             # Preprocessing
             # =====================================================
@@ -323,11 +342,20 @@ class Orchestrator:
                 "[STEP 2] Image Preprocessing"
             )
 
+            t = time.time()
+
             preprocessing = self.preprocessor.process(
 
                 image_path=image_path,
 
                 quality=quality,
+
+            )
+
+            timings["preprocessing"] = round(
+                time.time() - t,
+
+                2,
 
             )
 
@@ -370,6 +398,12 @@ class Orchestrator:
             print(f"Processed Image : {Path(processed_path).name}")
             print("=" * 70)
 
+            if progress_callback:
+                
+                progress_callback(
+                    1
+                )
+
             # =====================================================
             # Quality Analysis (Processed Image)
             # =====================================================
@@ -377,8 +411,18 @@ class Orchestrator:
             logger.info("")
             logger.info("[STEP 2.5] Processed Image Quality")
 
+            t = time.time()
+
             processed_quality = self.quality.analyze(
                 processed_path
+            )
+
+            timings["quality_recheck"] = round(
+
+                time.time() - t,
+
+                2,
+
             )
 
             logger.info(
@@ -403,9 +447,19 @@ class Orchestrator:
                 "[STEP 3] Document Classification"
             )
 
+            t = time.time()
+
             classification = self.router.classify(
 
                 processed_path
+
+            )
+
+            timings["classification"] = round(
+
+                time.time() - t,
+
+                2,
 
             )
 
@@ -424,6 +478,12 @@ class Orchestrator:
                 f"{classification['source'].upper()}"
             )
 
+            if progress_callback:
+                
+                progress_callback(
+                    2
+                )
+
             # =====================================================
             # OCR
             # =====================================================
@@ -431,11 +491,20 @@ class Orchestrator:
             logger.info("")
             logger.info("[STEP 4] OCR Extraction")
 
+            t = time.time()
+
             ocr_result = self.ocr.extract(
                 processed_path,
                 save_json=True,
                 save_visualization=True,
                 save_crops=False,
+            )
+
+            timings["ocr"] = round(
+                time.time() - t,
+
+                2,
+
             )
 
             logger.info(
@@ -447,6 +516,12 @@ class Orchestrator:
                 f"Text Extracted : "
                 f"{len(ocr_result['raw_text'])} characters"
             )
+
+            if progress_callback:
+                
+                progress_callback(
+                    3
+                )
 
             # =====================================================
             # Build Document Object
@@ -539,6 +614,7 @@ class Orchestrator:
                 "validation": None,
                 "status": "success",
                 "processing_time": elapsed,
+                "timings": timings,
             }
 
             logger.info("")
@@ -581,6 +657,7 @@ class Orchestrator:
         self,
         workflow,
         images,
+        progress_callback=None,
     ):
 
         start = time.time()
@@ -610,6 +687,8 @@ class Orchestrator:
                 index=index,
 
                 total=total,
+
+                progress_callback=progress_callback,
 
             )
 
@@ -689,6 +768,12 @@ class Orchestrator:
 
                 ] += 1
 
+        if progress_callback:
+            
+            progress_callback(
+                4
+            )
+
         # ======================================================
         # Future Pipeline
         # ======================================================
@@ -722,11 +807,21 @@ class Orchestrator:
                 f"Extracting {document['document_type']}"
             )
 
+            t = time.time()
+
             extractor_result = self.extractor.extract(
 
                 document_type=document["document_type"],
 
                 ocr_text=document["ocr"]["raw_text"],
+
+            )
+
+            document["timings"]["extraction"] = round(
+
+                time.time() - t,
+
+                2,
 
             )
 
@@ -753,6 +848,8 @@ class Orchestrator:
 
                 logger.warning("Extraction Failed")
 
+        t = time.time()
+
         decision = self.decision_engine.evaluate(
 
             workflow=workflow,
@@ -761,6 +858,50 @@ class Orchestrator:
 
         )
 
+        decision_time = round(
+
+            time.time() - t,
+
+            2,
+
+        )
+
+        # =====================================================
+        # Aggregate Stage Timings
+        # =====================================================
+
+        stage_totals = {
+            "quality_analysis": 0.0,
+            "preprocessing": 0.0,
+            "quality_recheck": 0.0,
+            "classification": 0.0,
+            "ocr": 0.0,
+            "extraction": 0.0,
+        }
+
+        for document in case["documents"].values():
+
+            timings = document.get(
+                "timings",
+                {},
+            )
+
+            for stage in stage_totals:
+
+                stage_totals[stage] += timings.get(
+                    stage,
+                    0.0,
+                )
+
+        stage_totals["decision"] = decision_time
+
+        stage_totals["total"] = round(
+            time.time() - start,
+            2,
+        )
+
+        case["metadata"]["timings"] = stage_totals
+
         case["decision"] = decision.model_dump()
 
         print("=" * 80)
@@ -768,6 +909,12 @@ class Orchestrator:
         print(type(case["decision"]["confidence"]))
         print(case["decision"]["confidence"])
         print("=" * 80)
+
+        if progress_callback:
+            
+            progress_callback(
+                5
+            )
 
         logger.info(
             f"Status : {decision.status.name}"

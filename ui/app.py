@@ -15,6 +15,7 @@ from components.state import initialize
 from components.document_cards import render as documents
 from components.cross_match import render as cross_match
 from components.decision_card import render as decision_card
+from components.performance_card import render as performance_card
 
 from pathlib import Path
 import sys
@@ -56,6 +57,12 @@ def save_uploaded_files(files):
         paths.append(temp.name)
 
     return paths
+
+def update_progress(placeholder, step):
+
+    with placeholder.container():
+
+        timeline(step)
 
 
 def main():
@@ -136,49 +143,75 @@ def main():
 
     st.divider()
 
+    case = st.session_state.case
+
+    timings = {}
+
+    if case:
+
+        timings = case.get(
+            "metadata",
+            {},
+        ).get(
+            "timings",
+            {},
+        )
+
+    performance_card(
+        timings=timings,
+    )
+
     pipeline_placeholder = st.empty()
 
-    if uploaded and run:
+    if uploaded and run and not st.session_state.running:
 
-        image_paths = save_uploaded_files(
+        st.session_state.running = True
 
-            uploaded
+        try:
 
-        )
+            image_paths = save_uploaded_files(
+                uploaded
+            )
 
-        orchestrator = Orchestrator()
+            orchestrator = Orchestrator()
 
-        with pipeline_placeholder.container():
+            with st.spinner(
+                "🔍 Running verification pipeline..."
+            ):
 
-            timeline(0)
+                with pipeline_placeholder.container():
+                    timeline(0)
 
-        time.sleep(0.3)
+                time.sleep(0.3)
 
-        with pipeline_placeholder.container():
+                with pipeline_placeholder.container():
+                    timeline(1)
 
-            timeline(1)
+                time.sleep(0.3)
 
-        time.sleep(0.3)
+                with pipeline_placeholder.container():
+                    timeline(2)
 
-        with pipeline_placeholder.container():
+                time.sleep(0.3)
 
-            timeline(2)
+                case = orchestrator.verify_case(
 
-        time.sleep(0.3)
+                    workflow=workflow,
 
-        case = orchestrator.verify_case(
+                    images=image_paths,
 
-            workflow=workflow,
+                    progress_callback=lambda step: update_progress(pipeline_placeholder, step),
 
-            images=image_paths,
+                )
 
-        )
+                with pipeline_placeholder.container():
+                    timeline(7)
 
-        st.session_state.case = case
+            st.session_state.case = case
 
-        with pipeline_placeholder.container():
+        finally:
 
-            timeline(7)
+            st.session_state.running = False
 
         st.rerun()
 

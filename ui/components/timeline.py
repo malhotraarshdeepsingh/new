@@ -13,27 +13,25 @@ STEPS = [
 
     "AI Extraction",
 
-    "Validation",
-
     "Decision Engine",
 
 ]
 
 
-def render(current_step=-1):
+def render(current):
 
-    st.subheader("⚙️ Processing Pipeline")
+    st.subheader("⚙ Verification Progress")
 
-    for index, step in enumerate(STEPS):
+    for i, step in enumerate(STEPS):
 
-        if index < current_step:
+        if i < current:
 
-            st.success(f"✅ {step}")
+            st.success(f"✓ {step}")
 
-        elif index == current_step:
+        elif i == current:
 
             st.info(f"⏳ {step}")
 
         else:
 
-            st.write(f"⬜ {step}")
+            st.write(f"○ {step}")

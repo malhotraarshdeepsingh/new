@@ -13,6 +13,8 @@ def initialize():
 
         "uploaded_files": [],
 
+        "running": False,
+
     }
 
     for key, value in defaults.items():
